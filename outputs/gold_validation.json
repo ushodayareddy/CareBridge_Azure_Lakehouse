@@ -1,0 +1,40 @@
+{
+    "batch_id": "CAREBRIDGE_BATCH_001",
+    "run_id": "bdc3f75737c5",
+    "quality_gate": "PASS",
+    "publication_status": "PUBLISHED",
+    "delta_path": "data/gold/bdc3f75737c5",
+    "csv_path": "outputs/gold_csv/bdc3f75737c5",
+    "tables": {
+        "daily_appointments": 5819,
+        "appointment_performance": 20,
+        "monthly_revenue": 60,
+        "billing_reconciliation": 10000,
+        "patient_visit_frequency": 5001,
+        "clinic_scorecard": 20,
+        "patient_history": 5006
+    },
+    "net_revenue": "71123382.00",
+    "collections": "63029526.73",
+    "net_balance": "8093855.27",
+    "checks": {
+        "Daily appointment reconciliation": true,
+        "Completed appointments": true,
+        "Cancelled appointments": true,
+        "No-show appointments": true,
+        "Clinic scorecard count": true,
+        "Visit reconciliation": true,
+        "Billing count": true,
+        "Unique bills": true,
+        "Active patient count": true,
+        "Patient history count": true,
+        "Corrected revenue": true,
+        "Successful collections": true,
+        "Net balance": true,
+        "Financial equation": true,
+        "Payment categories": true,
+        "Scorecard revenue reconciliation": true,
+        "Null appointment dates": true,
+        "Null billing months": true
+    }
+}
