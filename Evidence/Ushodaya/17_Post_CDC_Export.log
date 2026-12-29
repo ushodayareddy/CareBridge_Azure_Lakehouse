@@ -1,0 +1,46 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/knikhil/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/knikhil/.ivy2.5.2/jars
+io.delta#delta-spark_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-cedfb7ec-3705-435b-800b-f31bd921cbd4;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.13;4.0.0 in central
+	found io.delta#delta-storage;4.0.0 in central
+	found org.antlr#antlr4-runtime;4.13.1 in central
+:: resolution report :: resolve 104ms :: artifacts dl 2ms
+	:: modules in use:
+	io.delta#delta-spark_2.13;4.0.0 from central in [default]
+	io.delta#delta-storage;4.0.0 from central in [default]
+	org.antlr#antlr4-runtime;4.13.1 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-cedfb7ec-3705-435b-800b-f31bd921cbd4
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/3ms)
+26/12/29 13:04:52 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[Stage 2:==================>                                      (16 + 2) / 50][Stage 2:==================================>                      (30 + 4) / 50]                                                                                [Stage 3:>                                                          (0 + 2) / 2]                                                                                [Stage 10:===============================================>        (42 + 3) / 50]                                                                                ======================================================================
+CAREBRIDGE POST CDC SILVER EXPORT
+======================================================================
+patients                           5,001 records   PASS
+clinics                               20 records   PASS
+appointments                      16,000 records   PASS
+visits                            12,000 records   PASS
+billing                           10,000 records   PASS
+payments                           9,500 records   PASS
+patient_history                    5,006 records   PASS
+billing_reconciliation            10,000 records   PASS
+======================================================================
+Total datasets exported : 8
+Corrected net revenue   : 71123382.00
+Net balance             : 8093855.27
+Privacy validation      : PASS
+POST CDC EXPORT SUCCESSFUL
+======================================================================
