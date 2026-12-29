@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "CareBridge Healthcare Analytics Dashboard - Silver"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "089d3bb6-c95d-544f-a4a1-211114f750c7"
+  }
+}

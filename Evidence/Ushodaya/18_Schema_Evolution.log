@@ -1,0 +1,102 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/knikhil/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/knikhil/.ivy2.5.2/jars
+io.delta#delta-spark_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-5ce2c711-851d-4085-8833-122858abed53;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.13;4.0.0 in central
+	found io.delta#delta-storage;4.0.0 in central
+	found org.antlr#antlr4-runtime;4.13.1 in central
+:: resolution report :: resolve 92ms :: artifacts dl 3ms
+	:: modules in use:
+	io.delta#delta-spark_2.13;4.0.0 from central in [default]
+	io.delta#delta-storage;4.0.0 from central in [default]
+	org.antlr#antlr4-runtime;4.13.1 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-5ce2c711-851d-4085-8833-122858abed53
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/3ms)
+26/12/29 13:09:45 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[Stage 0:>                                                          (0 + 2) / 2]                                                                                [Stage 3:=================================>                       (29 + 2) / 50][Stage 3:===================================================>     (45 + 2) / 50]                                                                                ======================================================================
+CAREBRIDGE CONTROLLED SCHEMA EVOLUTION
+======================================================================
+
+STEP 1 - ORIGINAL SCHEMA
+root
+ |-- clinic_id: string (nullable = true)
+ |-- clinic_name: string (nullable = true)
+ |-- city: string (nullable = true)
+
++---------+------------------+---------+
+|clinic_id|clinic_name       |city     |
++---------+------------------+---------+
+|C001     |CareBridge Central|Hyderabad|
+|C002     |CareBridge South  |Chennai  |
++---------+------------------+---------+
+
+
+STEP 2 - UNAPPROVED SCHEMA CHANGE
+Schema drift detected: Unapproved columns: {'clinic_type'}
+Unapproved change blocked successfully
+
+STEP 3 - APPROVED SCHEMA EVOLUTION
+Approved new columns: ['clinic_type']
+
+EVOLVED DELTA SCHEMA
+root
+ |-- clinic_id: string (nullable = true)
+ |-- clinic_name: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- clinic_type: string (nullable = true)
+
++---------+------------------+---------+-----------+
+|clinic_id|clinic_name       |city     |clinic_type|
++---------+------------------+---------+-----------+
+|C001     |CareBridge Central|Hyderabad|NULL       |
+|C002     |CareBridge South  |Chennai  |NULL       |
+|C003     |CareBridge North  |Bangalore|DIAGNOSTIC |
++---------+------------------+---------+-----------+
+
+
+STEP 4 - INCOMPATIBLE TYPE TEST
+Incompatible type blocked: Incompatible data types: {'clinic_id'}
+
+STEP 5 - MISSING COLUMN TEST
+Missing column blocked: Missing existing columns: {'city'}
+
+DELTA TABLE HISTORY
++-------+---------+-----------------------+
+|version|operation|timestamp              |
++-------+---------+-----------------------+
+|1      |WRITE    |2026-12-29 07:39:54.2  |
+|0      |WRITE    |2026-12-29 07:39:50.986|
++-------+---------+-----------------------+
+
+
+======================================================================
+SCHEMA EVOLUTION VALIDATION RESULTS
+======================================================================
+Original schema preserved in version 0            PASS
+Unapproved schema change blocked                  PASS
+Approved addition accepted                        PASS
+New column created                                PASS
+Final schema column count                         PASS
+Original records preserved                        PASS
+Original rows have null new field                 PASS
+New record inserted                               PASS
+Incompatible type blocked                         PASS
+Missing column blocked                            PASS
+Final row count                                   PASS
+Delta table history preserved                     PASS
+======================================================================
+ALL 12 SCHEMA EVOLUTION CHECKS PASSED
+======================================================================

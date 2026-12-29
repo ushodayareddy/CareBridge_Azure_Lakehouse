@@ -1,0 +1,38 @@
+[
+    {
+        "dataset": "patients",
+        "records": 5000,
+        "exported": 5000,
+        "status": "PASS"
+    },
+    {
+        "dataset": "clinics",
+        "records": 20,
+        "exported": 20,
+        "status": "PASS"
+    },
+    {
+        "dataset": "appointments",
+        "records": 16000,
+        "exported": 16000,
+        "status": "PASS"
+    },
+    {
+        "dataset": "visits",
+        "records": 12000,
+        "exported": 12000,
+        "status": "PASS"
+    },
+    {
+        "dataset": "billing",
+        "records": 10000,
+        "exported": 10000,
+        "status": "PASS"
+    },
+    {
+        "dataset": "payments",
+        "records": 9500,
+        "exported": 9500,
+        "status": "PASS"
+    }
+]

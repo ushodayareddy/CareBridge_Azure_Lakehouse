@@ -1,0 +1,224 @@
+{
+  "status": "PASS",
+  "batch": "CAREBRIDGE_BATCH_001",
+  "run_id": "ce3d782ff6b2",
+  "checks": {
+    "query_1_matches_export": true,
+    "query_2_matches_export": true,
+    "query_3_matches_export": true,
+    "query_4_matches_export": true,
+    "payment_categories": true,
+    "query_5_matches_export": true,
+    "query_6_matches_export": true,
+    "query_7_matches_export": true,
+    "orphan_daily_clinics": true,
+    "invalid_bill_equations": true,
+    "overlapping_history_intervals": true,
+    "invalid_history_flags": true,
+    "financial_controls": true,
+    "category_counts_match": true,
+    "history_boundary_P05001_1003": true,
+    "history_boundary_P05001_1004": true,
+    "history_boundary_P00001_1000": true,
+    "history_boundary_P00001_1001": true,
+    "history_boundary_P00001_1002": true,
+    "history_boundary_P05002_1006": true
+  },
+  "queries": [
+    {
+      "query": 1,
+      "file": "01_daily_appointments.sql",
+      "rows": 5819,
+      "sample": [
+        {
+          "appointment_date": "2026-10-01",
+          "clinic_id": "C001",
+          "clinic_name": "CareBridge Synthetic Clinic 01 Revised",
+          "clinic_city": "Hyderabad",
+          "booking_channel": "ONLINE",
+          "total_appointments": 2
+        },
+        {
+          "appointment_date": "2026-10-01",
+          "clinic_id": "C001",
+          "clinic_name": "CareBridge Synthetic Clinic 01 Revised",
+          "clinic_city": "Hyderabad",
+          "booking_channel": "PARTNER",
+          "total_appointments": 1
+        }
+      ]
+    },
+    {
+      "query": 2,
+      "file": "02_appointment_performance.sql",
+      "rows": 20,
+      "sample": [
+        {
+          "clinic_id": "C001",
+          "clinic_name": "CareBridge Synthetic Clinic 01 Revised",
+          "total_appointments": 775,
+          "completed": 570,
+          "cancelled": 88,
+          "no_show": 51,
+          "completed_rate": "73.55",
+          "cancelled_rate": "11.35",
+          "no_show_rate": "6.58"
+        },
+        {
+          "clinic_id": "C002",
+          "clinic_name": "CareBridge Synthetic Clinic 02",
+          "total_appointments": 752,
+          "completed": 556,
+          "cancelled": 94,
+          "no_show": 59,
+          "completed_rate": "73.94",
+          "cancelled_rate": "12.50",
+          "no_show_rate": "7.85"
+        }
+      ]
+    },
+    {
+      "query": 3,
+      "file": "03_monthly_revenue.sql",
+      "rows": 60,
+      "sample": [
+        {
+          "bill_month": "2026-10",
+          "clinic_id": "C001",
+          "clinic_name": "CareBridge Synthetic Clinic 01 Revised",
+          "gross_revenue": "1411012.00",
+          "total_discount": "116166.55",
+          "net_revenue": "1294845.45",
+          "collections": "1151735.14",
+          "net_balance": "143110.31"
+        },
+        {
+          "bill_month": "2026-10",
+          "clinic_id": "C002",
+          "clinic_name": "CareBridge Synthetic Clinic 02",
+          "gross_revenue": "1532103.00",
+          "total_discount": "112109.15",
+          "net_revenue": "1419993.85",
+          "collections": "1278252.50",
+          "net_balance": "141741.35"
+        }
+      ]
+    },
+    {
+      "query": 4,
+      "file": "04_billing_payment_reconciliation.sql",
+      "rows": 10000,
+      "sample": [
+        {
+          "bill_id": "B000001",
+          "clinic_id": "C015",
+          "clinic_name": "CareBridge Synthetic Clinic 15",
+          "net_amount": "2699.40",
+          "paid_amount": "2849.40",
+          "balance": "-150.00",
+          "payment_category": "OVERPAID",
+          "calculated_category": "OVERPAID"
+        },
+        {
+          "bill_id": "B000002",
+          "clinic_id": "C010",
+          "clinic_name": "CareBridge Synthetic Clinic 10",
+          "net_amount": "10473.30",
+          "paid_amount": "10473.30",
+          "balance": "0.00",
+          "payment_category": "FULLY_PAID",
+          "calculated_category": "FULLY_PAID"
+        }
+      ]
+    },
+    {
+      "query": 5,
+      "file": "05_patient_visit_frequency.sql",
+      "rows": 5001,
+      "sample": [
+        {
+          "patient_id": "P03519",
+          "visit_count": 11
+        },
+        {
+          "patient_id": "P00499",
+          "visit_count": 9
+        }
+      ]
+    },
+    {
+      "query": 6,
+      "file": "06_clinic_operational_scorecard.sql",
+      "rows": 20,
+      "sample": [
+        {
+          "clinic_id": "C001",
+          "clinic_name": "CareBridge Synthetic Clinic 01 Revised",
+          "clinic_city": "Hyderabad",
+          "region": "South",
+          "total_appointments": 775,
+          "completed": 570,
+          "cancelled": 88,
+          "no_show": 51,
+          "completed_rate": "73.55",
+          "cancelled_rate": "11.35",
+          "no_show_rate": "6.58",
+          "total_visits": 570,
+          "net_revenue": "3490983.50",
+          "collections": "3047308.51",
+          "net_balance": "443674.99"
+        },
+        {
+          "clinic_id": "C002",
+          "clinic_name": "CareBridge Synthetic Clinic 02",
+          "clinic_city": "Bengaluru",
+          "region": "South",
+          "total_appointments": 752,
+          "completed": 556,
+          "cancelled": 94,
+          "no_show": 59,
+          "completed_rate": "73.94",
+          "cancelled_rate": "12.50",
+          "no_show_rate": "7.85",
+          "total_visits": 556,
+          "net_revenue": "3416139.95",
+          "collections": "3095675.54",
+          "net_balance": "320464.41"
+        }
+      ]
+    },
+    {
+      "query": 7,
+      "file": "07_historical_patient_lookup.sql",
+      "rows": 1,
+      "sample": [
+        {
+          "patient_id": "P05001",
+          "city": "Hyderabad",
+          "effective_from": "2026-12-28 12:03:00",
+          "effective_to": "2026-12-28 12:04:00",
+          "current_flag": 0,
+          "source_sequence": 1003
+        }
+      ]
+    }
+  ],
+  "financial": {
+    "net_revenue": "71123382.00",
+    "collections": "63029526.73",
+    "net_balance": "8093855.27",
+    "gross_equation_difference": "0.00",
+    "balance_equation_difference": "0.00"
+  },
+  "payment_categories": {
+    "OVERPAID": 201,
+    "FULLY_PAID": 8499,
+    "PARTIALLY_PAID": 300,
+    "UNPAID": 1000
+  },
+  "historical_parameters": {
+    "patient_id": "P05001",
+    "as_of_utc": "2026-12-28 12:03:00"
+  },
+  "historical_boundaries_tested": 6
+}

@@ -1,0 +1,89 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/knikhil/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/knikhil/.ivy2.5.2/jars
+io.delta#delta-spark_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-4dfdf18b-764a-4149-a51d-3aed20354544;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.13;4.0.0 in central
+	found io.delta#delta-storage;4.0.0 in central
+	found org.antlr#antlr4-runtime;4.13.1 in central
+downloading https://repo1.maven.org/maven2/io/delta/delta-spark_2.13/4.0.0/delta-spark_2.13-4.0.0.jar ...
+	[SUCCESSFUL ] io.delta#delta-spark_2.13;4.0.0!delta-spark_2.13.jar (855ms)
+downloading https://repo1.maven.org/maven2/io/delta/delta-storage/4.0.0/delta-storage-4.0.0.jar ...
+	[SUCCESSFUL ] io.delta#delta-storage;4.0.0!delta-storage.jar (144ms)
+downloading https://repo1.maven.org/maven2/org/antlr/antlr4-runtime/4.13.1/antlr4-runtime-4.13.1.jar ...
+	[SUCCESSFUL ] org.antlr#antlr4-runtime;4.13.1!antlr4-runtime.jar (170ms)
+:: resolution report :: resolve 2247ms :: artifacts dl 1175ms
+	:: modules in use:
+	io.delta#delta-spark_2.13;4.0.0 from central in [default]
+	io.delta#delta-storage;4.0.0 from central in [default]
+	org.antlr#antlr4-runtime;4.13.1 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   3   |   3   |   0   ||   3   |   3   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-4dfdf18b-764a-4149-a51d-3aed20354544
+	confs: [default]
+	3 artifacts copied, 0 already retrieved (7933kB/19ms)
+26/12/29 11:35:07 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                [Stage 2:>                                                          (0 + 2) / 2]                                                                                [Stage 5:=====================================>                   (33 + 2) / 50]                                                                                
+============================================================
+CAREBRIDGE AZURE LAKEHOUSE
+PYSPARK AND DELTA LAKE VALIDATION
+============================================================
+Spark Version : 4.0.1
+Delta Version : 4.0.0
+Spark Master  : local[2]
+Spark Session : SUCCESS
+
+SYNTHETIC PATIENT RECORDS
++----------+---------+---------+
+|patient_id|city     |clinic_id|
++----------+---------+---------+
+|P001      |Tirupati |101      |
+|P002      |Bangalore|102      |
+|P003      |Chennai  |103      |
+|P004      |Hyderabad|104      |
+|P005      |Mumbai   |105      |
++----------+---------+---------+
+
+Delta Lake Write : SUCCESS
+
+DELTA LAKE READ OUTPUT
++----------+---------+---------+
+|patient_id|city     |clinic_id|
++----------+---------+---------+
+|P001      |Tirupati |101      |
+|P002      |Bangalore|102      |
+|P003      |Chennai  |103      |
+|P004      |Hyderabad|104      |
+|P005      |Mumbai   |105      |
++----------+---------+---------+
+
+Delta Lake Read  : SUCCESS
+Expected Records : 5
+Actual Records   : 5
+Data Validation  : PASS
+
+DELTA TABLE HISTORY
++-------+-----------------------+---------+
+|version|timestamp              |operation|
++-------+-----------------------+---------+
+|0      |2026-12-29 06:05:26.827|WRITE    |
++-------+-----------------------+---------+
+
+============================================================
+SPARK SESSION TEST       : PASS
+DELTA TABLE WRITE TEST   : PASS
+DELTA TABLE READ TEST    : PASS
+RECORD VALIDATION TEST   : PASS
+DELTA HISTORY TEST       : PASS
+============================================================
+ALL 5 VALIDATION TESTS PASSED
+============================================================

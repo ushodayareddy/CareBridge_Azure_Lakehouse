@@ -1,0 +1,16 @@
+*(2) Project [clinic_id#0, appointment_id#2, clinic_name#778]
++- *(2) BroadcastHashJoin [clinic_id#0], [clinic_id#777], Inner, BuildRight, false
+   :- *(2) Filter isnotnull(clinic_id#0)
+   :  +- InMemoryTableScan [appointment_id#2, clinic_id#0], [isnotnull(clinic_id#0)]
+   :        +- InMemoryRelation [appointment_id#2, clinic_id#0], StorageLevel(disk, memory, deserialized, 1 replicas)
+   :              +- *(1) Project [appointment_id#2, clinic_id#0]
+   :                 +- *(1) ColumnarToRow
+   :                    +- FileScan parquet [clinic_id#0,appointment_id#2] Batched: true, DataFilters: [], Format: Parquet, Location: PreparedDeltaFileIndex(1 paths)[file:/Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/data/silve..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<clinic_id:string,appointment_id:string>
+   +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=325]
+      +- *(1) Filter isnotnull(clinic_id#777)
+         +- InMemoryTableScan [clinic_id#777, clinic_name#778], [isnotnull(clinic_id#777)]
+               +- InMemoryRelation [clinic_id#777, clinic_name#778], StorageLevel(disk, memory, deserialized, 1 replicas)
+                     +- *(1) Project [clinic_id#777, clinic_name#778]
+                        +- *(1) Filter (isnotnull(is_deleted#783) AND NOT is_deleted#783)
+                           +- *(1) ColumnarToRow
+                              +- FileScan parquet [clinic_id#777,clinic_name#778,is_deleted#783] Batched: true, DataFilters: [isnotnull(is_deleted#783), NOT is_deleted#783], Format: Parquet, Location: PreparedDeltaFileIndex(1 paths)[file:/Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/data/silve..., PartitionFilters: [], PushedFilters: [IsNotNull(is_deleted), Not(EqualTo(is_deleted,true))], ReadSchema: struct<clinic_id:string,clinic_name:string,is_deleted:boolean>

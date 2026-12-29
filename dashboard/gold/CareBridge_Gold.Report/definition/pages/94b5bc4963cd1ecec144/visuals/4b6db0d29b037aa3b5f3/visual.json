@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "4b6db0d29b037aa3b5f3",
+  "position": {
+    "x": 24,
+    "y": 164,
+    "width": 1232,
+    "height": 106,
+    "z": 1000,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_clinic_scorecard"
+                    }
+                  },
+                  "Property": "Total appointments"
+                }
+              },
+              "queryRef": "gold_clinic_scorecard.Total appointments",
+              "nativeQueryRef": "Total appointments"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_clinic_scorecard"
+                    }
+                  },
+                  "Property": "Total visits"
+                }
+              },
+              "queryRef": "gold_clinic_scorecard.Total visits",
+              "nativeQueryRef": "Total visits"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_clinic_scorecard"
+                    }
+                  },
+                  "Property": "Net revenue"
+                }
+              },
+              "queryRef": "gold_clinic_scorecard.Net revenue",
+              "nativeQueryRef": "Net revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_clinic_scorecard"
+                    }
+                  },
+                  "Property": "Successful collections"
+                }
+              },
+              "queryRef": "gold_clinic_scorecard.Successful collections",
+              "nativeQueryRef": "Successful collections"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_clinic_scorecard"
+                    }
+                  },
+                  "Property": "Completion rate"
+                }
+              },
+              "queryRef": "gold_clinic_scorecard.Completion rate",
+              "nativeQueryRef": "Completion rate"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "896cf9ba48af9048d0ee",
+  "position": {
+    "x": 24,
+    "y": 282,
+    "width": 690,
+    "height": 410,
+    "z": 1000,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activity"
+                    }
+                  },
+                  "Property": "dataset_name"
+                }
+              },
+              "queryRef": "Activity.dataset_name",
+              "nativeQueryRef": "dataset_name"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activity"
+                    }
+                  },
+                  "Property": "Processed records"
+                }
+              },
+              "queryRef": "Activity.Processed records",
+              "nativeQueryRef": "Processed records"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activity"
+                    }
+                  },
+                  "Property": "Accepted records"
+                }
+              },
+              "queryRef": "Activity.Accepted records",
+              "nativeQueryRef": "Accepted records"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activity"
+                    }
+                  },
+                  "Property": "Rejected records"
+                }
+              },
+              "queryRef": "Activity.Rejected records",
+              "nativeQueryRef": "Rejected records"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activity"
+                    }
+                  },
+                  "Property": "Duplicate records"
+                }
+              },
+              "queryRef": "Activity.Duplicate records",
+              "nativeQueryRef": "Duplicate records"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Silver records by dataset'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

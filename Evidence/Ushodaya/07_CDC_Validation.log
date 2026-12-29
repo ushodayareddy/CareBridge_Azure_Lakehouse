@@ -1,0 +1,122 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/knikhil/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/knikhil/.ivy2.5.2/jars
+io.delta#delta-spark_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-bdbfc249-1580-4c03-b223-f2ff44229546;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.13;4.0.0 in central
+	found io.delta#delta-storage;4.0.0 in central
+	found org.antlr#antlr4-runtime;4.13.1 in central
+:: resolution report :: resolve 87ms :: artifacts dl 2ms
+	:: modules in use:
+	io.delta#delta-spark_2.13;4.0.0 from central in [default]
+	io.delta#delta-storage;4.0.0 from central in [default]
+	org.antlr#antlr4-runtime;4.13.1 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-bdbfc249-1580-4c03-b223-f2ff44229546
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/2ms)
+26/12/29 12:02:43 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[Stage 0:>                                                          (0 + 2) / 2]                                                                                [Stage 18:===================================================>    (46 + 2) / 50]                                                                                =================================================================
+CAREBRIDGE CHANGE DATA CAPTURE VALIDATION
+=================================================================
+
+STEP 1 - INITIAL INSERT
++----------+--------+---------+---------------+-------------------+----------+
+|patient_id|city    |operation|source_sequence|event_timestamp    |is_deleted|
++----------+--------+---------+---------------+-------------------+----------+
+|P001      |Tirupati|INSERT   |1              |2026-12-01 09:00:00|false     |
+|P002      |Chennai |INSERT   |1              |2026-12-01 09:10:00|false     |
+|P003      |Mumbai  |INSERT   |1              |2026-12-01 09:20:00|false     |
++----------+--------+---------+---------------+-------------------+----------+
+
+
+STEP 2 - INSERT UPDATE DELETE
++----------+---------+---------+---------------+-------------------+----------+
+|patient_id|city     |operation|source_sequence|event_timestamp    |is_deleted|
++----------+---------+---------+---------------+-------------------+----------+
+|P001      |Bangalore|UPDATE   |3              |2026-12-03 10:00:00|false     |
+|P002      |Chennai  |DELETE   |2              |2026-12-02 11:00:00|true      |
+|P003      |Mumbai   |INSERT   |1              |2026-12-01 09:20:00|false     |
+|P004      |Hyderabad|INSERT   |1              |2026-12-02 12:00:00|false     |
++----------+---------+---------+---------------+-------------------+----------+
+
+
+STEP 3 - DUPLICATE CDC DELIVERY
+Events before replay : 6
+Events after replay  : 6
+Extra events         : 0
+
+STEP 4 - OUT OF ORDER CDC EVENT
++--------+------------+---------+---------------+-------------------+---------------------+
+|entity  |business_key|operation|source_sequence|event_timestamp    |payload              |
++--------+------------+---------+---------------+-------------------+---------------------+
+|patients|P001        |UPDATE   |2              |2026-12-02 10:00:00|{"city":"Vijayawada"}|
++--------+------------+---------+---------------+-------------------+---------------------+
+
+
+FINAL CURRENT STATE
++----------+---------+---------+---------------+-------------------+----------+
+|patient_id|city     |operation|source_sequence|event_timestamp    |is_deleted|
++----------+---------+---------+---------------+-------------------+----------+
+|P001      |Bangalore|UPDATE   |3              |2026-12-03 10:00:00|false     |
+|P002      |Chennai  |DELETE   |2              |2026-12-02 11:00:00|true      |
+|P003      |Mumbai   |INSERT   |1              |2026-12-01 09:20:00|false     |
+|P004      |Hyderabad|INSERT   |1              |2026-12-02 12:00:00|false     |
++----------+---------+---------+---------------+-------------------+----------+
+
+
+ACTIVE PATIENT RECORDS
++----------+---------+---------+---------------+-------------------+----------+
+|patient_id|city     |operation|source_sequence|event_timestamp    |is_deleted|
++----------+---------+---------+---------------+-------------------+----------+
+|P001      |Bangalore|UPDATE   |3              |2026-12-03 10:00:00|false     |
+|P003      |Mumbai   |INSERT   |1              |2026-12-01 09:20:00|false     |
+|P004      |Hyderabad|INSERT   |1              |2026-12-02 12:00:00|false     |
++----------+---------+---------+---------------+-------------------+----------+
+
+
+CDC EVENT HISTORY
++------------+---------+---------------+----------+
+|business_key|operation|source_sequence|city      |
++------------+---------+---------------+----------+
+|P001        |INSERT   |1              |Tirupati  |
+|P001        |UPDATE   |2              |Vijayawada|
+|P001        |UPDATE   |3              |Bangalore |
+|P002        |INSERT   |1              |Chennai   |
+|P002        |DELETE   |2              |NULL      |
+|P003        |INSERT   |1              |Mumbai    |
+|P004        |INSERT   |1              |Hyderabad |
++------------+---------+---------------+----------+
+
+
+=================================================================
+CDC VALIDATION RESULTS
+=================================================================
+Initial insert count                         PASS
+Initial city verification                    PASS
+Update operation                             PASS
+New patient insertion                        PASS
+Soft delete operation                        PASS
+Deleted record city preserved                PASS
+Unchanged patient preserved                  PASS
+Duplicate replay current state               PASS
+Duplicate replay history count               PASS
+Out-of-order protection                      PASS
+Latest source sequence retained              PASS
+Active patient count                         PASS
+Deleted patient count                        PASS
+Unique patient keys                          PASS
+Late event retained in history               PASS
+=================================================================
+ALL 15 CDC CHECKS PASSED
+=================================================================

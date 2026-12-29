@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "c61d4d9a4bf4560502ab",
+  "position": {
+    "x": 800,
+    "y": 494,
+    "width": 456,
+    "height": 198,
+    "z": 1000,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_daily_appointments"
+                    }
+                  },
+                  "Property": "booking_channel"
+                }
+              },
+              "queryRef": "gold_daily_appointments.booking_channel",
+              "nativeQueryRef": "booking_channel"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_clinic_scorecard"
+                    }
+                  },
+                  "Property": "Daily appointments"
+                }
+              },
+              "queryRef": "gold_clinic_scorecard.Daily appointments",
+              "nativeQueryRef": "Daily appointments"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Booking channels'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

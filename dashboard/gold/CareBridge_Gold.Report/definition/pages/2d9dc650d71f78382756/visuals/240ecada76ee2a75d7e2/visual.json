@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "240ecada76ee2a75d7e2",
+  "position": {
+    "x": 24,
+    "y": 282,
+    "width": 760,
+    "height": 410,
+    "z": 1000,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_daily_appointments"
+                    }
+                  },
+                  "Property": "appointment_date"
+                }
+              },
+              "queryRef": "gold_daily_appointments.appointment_date",
+              "nativeQueryRef": "appointment_date"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_clinic_scorecard"
+                    }
+                  },
+                  "Property": "Daily appointments"
+                }
+              },
+              "queryRef": "gold_clinic_scorecard.Daily appointments",
+              "nativeQueryRef": "Daily appointments"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Daily appointments'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

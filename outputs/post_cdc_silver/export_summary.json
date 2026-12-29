@@ -1,0 +1,50 @@
+{
+    "stage": "POST_CDC_SILVER",
+    "batch": "CAREBRIDGE_BATCH_001",
+    "timezone": "UTC",
+    "datasets": [
+        {
+            "dataset": "patients",
+            "records": 5001,
+            "status": "PASS"
+        },
+        {
+            "dataset": "clinics",
+            "records": 20,
+            "status": "PASS"
+        },
+        {
+            "dataset": "appointments",
+            "records": 16000,
+            "status": "PASS"
+        },
+        {
+            "dataset": "visits",
+            "records": 12000,
+            "status": "PASS"
+        },
+        {
+            "dataset": "billing",
+            "records": 10000,
+            "status": "PASS"
+        },
+        {
+            "dataset": "payments",
+            "records": 9500,
+            "status": "PASS"
+        },
+        {
+            "dataset": "patient_history",
+            "records": 5006,
+            "status": "PASS"
+        },
+        {
+            "dataset": "billing_reconciliation",
+            "records": 10000,
+            "status": "PASS"
+        }
+    ],
+    "corrected_revenue": "71123382.00",
+    "net_balance": "8093855.27",
+    "sensitive_patient_fields_excluded": true
+}

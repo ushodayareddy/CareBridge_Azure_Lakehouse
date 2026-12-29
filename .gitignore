@@ -222,6 +222,15 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
+# CareBridge local environment
+.DS_Store
+.venv/
+.env
+__pycache__/
+*.pyc
+spark-warehouse/
+metastore_db/
+derby.log
 # Jyothsna Day08 generated runtime (keep original source files tracked)
 /data/landing/_archive/source=*/ingest_date=*/batch_id=jyothsna-*/
 /data/bronze/source=*/ingest_date=*/batch_id=jyothsna-*/

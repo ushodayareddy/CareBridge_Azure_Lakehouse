@@ -1,0 +1,86 @@
+=================================================================
+CAREBRIDGE HEALTHCARE SCHEMA REGISTRY
+=================================================================
+
+Dataset : PATIENTS
+Columns : 7
+  patient_id               string
+  full_name                string
+  date_of_birth            date
+  city                     string
+  registration_date        date
+  source_system            string
+  updated_at               timestamp
+
+Dataset : APPOINTMENTS
+Columns : 7
+  appointment_id           string
+  patient_id               string
+  clinic_id                string
+  appointment_datetime     timestamp
+  appointment_status       string
+  booking_channel          string
+  updated_at               timestamp
+
+Dataset : VISITS
+Columns : 7
+  visit_id                 string
+  appointment_id           string
+  patient_id               string
+  clinic_id                string
+  visit_datetime           timestamp
+  visit_type               string
+  visit_status             string
+
+Dataset : BILLING
+Columns : 8
+  bill_id                  string
+  visit_id                 string
+  bill_date                date
+  gross_amount             decimal(18,2)
+  discount_amount          decimal(18,2)
+  net_amount               decimal(18,2)
+  bill_status              string
+  updated_at               timestamp
+
+Dataset : PAYMENTS
+Columns : 6
+  payment_id               string
+  bill_id                  string
+  payment_datetime         timestamp
+  payment_amount           decimal(18,2)
+  payment_status           string
+  payment_reference        string
+
+Dataset : CLINICS
+Columns : 5
+  clinic_id                string
+  clinic_name              string
+  city                     string
+  region                   string
+  active_flag              boolean
+
+Dataset : CDC_CHANGES
+Columns : 6
+  entity                   string
+  business_key             string
+  operation                string
+  source_sequence          bigint
+  event_timestamp          timestamp
+  payload                  string
+
+=================================================================
+DATASET SUMMARY
+=================================================================
+patients            7 columns
+appointments        7 columns
+visits              7 columns
+billing             8 columns
+payments            6 columns
+clinics             5 columns
+cdc_changes         6 columns
+=================================================================
+Total datasets registered : 7
+Total primary keys defined : 6
+SCHEMA REGISTRATION SUCCESSFUL
+=================================================================

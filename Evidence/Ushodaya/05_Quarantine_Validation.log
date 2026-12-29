@@ -1,0 +1,87 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/knikhil/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/knikhil/.ivy2.5.2/jars
+io.delta#delta-spark_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-4b550d2d-961d-4c87-af8b-36d1f22cb03f;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.13;4.0.0 in central
+	found io.delta#delta-storage;4.0.0 in central
+	found org.antlr#antlr4-runtime;4.13.1 in central
+:: resolution report :: resolve 90ms :: artifacts dl 3ms
+	:: modules in use:
+	io.delta#delta-spark_2.13;4.0.0 from central in [default]
+	io.delta#delta-storage;4.0.0 from central in [default]
+	org.antlr#antlr4-runtime;4.13.1 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-4b550d2d-961d-4c87-af8b-36d1f22cb03f
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/3ms)
+26/12/29 11:51:18 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[Stage 0:>                                                          (0 + 2) / 2]                                                                                =================================================================
+CAREBRIDGE QUARANTINE MANAGEMENT TEST
+=================================================================
+
+QUARANTINED RECORDS
++-----------+----------------------------+---------+-----------------+
+|record_key |rejection_reason            |batch_id |resolution_status|
++-----------+----------------------------+---------+-----------------+
+|A003       |INVALID_APPOINTMENT_DATETIME|BATCH_001|PENDING          |
+|A004       |INVALID_UPDATED_AT          |BATCH_001|PENDING          |
+|MISSING_KEY|MISSING_PRIMARY_KEY         |BATCH_001|PENDING          |
++-----------+----------------------------+---------+-----------------+
+
+
+QUARANTINE METADATA
++------------+----------------+---------+--------------------------+
+|dataset_name|source_file     |batch_id |quarantined_at            |
++------------+----------------+---------+--------------------------+
+|appointments|appointments.csv|BATCH_001|2026-12-29 06:21:21.521626|
+|appointments|appointments.csv|BATCH_001|2026-12-29 06:21:21.521626|
+|appointments|appointments.csv|BATCH_001|2026-12-29 06:21:21.521626|
++------------+----------------+---------+--------------------------+
+
+
+FIRST EXECUTION
+Quarantine records stored : 3
+
+DUPLICATE REPLAY EXECUTION
+Records after replay : 3
+Extra records added  : 0
+
+DELTA TABLE HISTORY
++-------+---------+-----------------------+
+|version|operation|timestamp              |
++-------+---------+-----------------------+
+|0      |WRITE    |2026-12-29 06:21:24.906|
++-------+---------+-----------------------+
+
+
+=================================================================
+QUARANTINE VALIDATION RESULTS
+=================================================================
+Total input records                          PASS
+Valid records                                PASS
+Rejected records                             PASS
+Missing primary key detection                PASS
+Invalid appointment date detection           PASS
+Invalid update timestamp detection           PASS
+Delta quarantine storage                     PASS
+Duplicate replay prevention                  PASS
+Unique quarantine identifiers                PASS
+Batch tracking                               PASS
+Resolution status tracking                   PASS
+Source file tracking                         PASS
+Raw invalid value preservation               PASS
+Record reconciliation                        PASS
+=================================================================
+ALL 14 QUARANTINE CHECKS PASSED
+=================================================================

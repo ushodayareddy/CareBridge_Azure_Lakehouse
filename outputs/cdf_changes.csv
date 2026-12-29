@@ -1,0 +1,5 @@
+patient_id,city,_change_type,_commit_version,_commit_timestamp
+P004,Hyderabad,insert,1,2026-12-29 08:48:50.288
+P001,Tirupati,update_preimage,2,2026-12-29 08:48:51.979
+P001,Bangalore,update_postimage,2,2026-12-29 08:48:51.979
+P002,Chennai,delete,3,2026-12-29 08:48:53.277

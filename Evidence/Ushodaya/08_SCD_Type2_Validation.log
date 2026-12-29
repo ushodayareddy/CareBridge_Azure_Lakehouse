@@ -1,0 +1,129 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/knikhil/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/knikhil/.ivy2.5.2/jars
+io.delta#delta-spark_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-9a1d2d0b-110c-469a-973e-4f71f4494bb4;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.13;4.0.0 in central
+	found io.delta#delta-storage;4.0.0 in central
+	found org.antlr#antlr4-runtime;4.13.1 in central
+:: resolution report :: resolve 88ms :: artifacts dl 3ms
+	:: modules in use:
+	io.delta#delta-spark_2.13;4.0.0 from central in [default]
+	io.delta#delta-storage;4.0.0 from central in [default]
+	org.antlr#antlr4-runtime;4.13.1 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-9a1d2d0b-110c-469a-973e-4f71f4494bb4
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/2ms)
+26/12/29 12:09:19 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[Stage 0:>                                                          (0 + 2) / 2]                                                                                [Stage 18:===================================>                    (32 + 2) / 50]                                                                                =================================================================
+CAREBRIDGE SCD TYPE 2 VALIDATION
+=================================================================
+
+INITIAL DIMENSION HISTORY
++----------+---------+-------------------+-------------------+------------+---------------+
+|patient_id|city     |effective_from     |effective_to       |current_flag|source_sequence|
++----------+---------+-------------------+-------------------+------------+---------------+
+|P001      |Tirupati |2026-12-01 09:00:00|2026-12-03 09:00:00|false       |1              |
+|P001      |Bangalore|2026-12-03 09:00:00|NULL               |true        |3              |
+|P002      |Chennai  |2026-12-01 09:00:00|2026-12-03 10:00:00|false       |1              |
+|P003      |Mumbai   |2026-12-01 09:00:00|NULL               |true        |1              |
++----------+---------+-------------------+-------------------+------------+---------------+
+
+
+LATE ARRIVING UPDATE
++--------+------------+---------+---------------+-------------------+---------------------+
+|entity  |business_key|operation|source_sequence|event_timestamp    |payload              |
++--------+------------+---------+---------------+-------------------+---------------------+
+|patients|P001        |UPDATE   |2              |2026-12-02 09:00:00|{"city":"Vijayawada"}|
++--------+------------+---------+---------------+-------------------+---------------------+
+
+
+SCD TYPE 2 COMPLETE HISTORY
++----------+----------+-------------------+-------------------+------------+---------------+
+|patient_id|city      |effective_from     |effective_to       |current_flag|source_sequence|
++----------+----------+-------------------+-------------------+------------+---------------+
+|P001      |Tirupati  |2026-12-01 09:00:00|2026-12-02 09:00:00|false       |1              |
+|P001      |Vijayawada|2026-12-02 09:00:00|2026-12-03 09:00:00|false       |2              |
+|P001      |Bangalore |2026-12-03 09:00:00|NULL               |true        |3              |
+|P002      |Chennai   |2026-12-01 09:00:00|2026-12-03 10:00:00|false       |1              |
+|P003      |Mumbai    |2026-12-01 09:00:00|NULL               |true        |1              |
++----------+----------+-------------------+-------------------+------------+---------------+
+
+
+CURRENT ACTIVE DIMENSION
++----------+---------+-------------------+------------+------------+---------------+
+|patient_id|city     |effective_from     |effective_to|current_flag|source_sequence|
++----------+---------+-------------------+------------+------------+---------------+
+|P001      |Bangalore|2026-12-03 09:00:00|NULL        |true        |3              |
+|P003      |Mumbai   |2026-12-01 09:00:00|NULL        |true        |1              |
++----------+---------+-------------------+------------+------------+---------------+
+
+
+HISTORICAL LOOKUP - DECEMBER 1
++----------+--------+-------------------+-------------------+------------+---------------+
+|patient_id|city    |effective_from     |effective_to       |current_flag|source_sequence|
++----------+--------+-------------------+-------------------+------------+---------------+
+|P001      |Tirupati|2026-12-01 09:00:00|2026-12-02 09:00:00|false       |1              |
+|P002      |Chennai |2026-12-01 09:00:00|2026-12-03 10:00:00|false       |1              |
+|P003      |Mumbai  |2026-12-01 09:00:00|NULL               |true        |1              |
++----------+--------+-------------------+-------------------+------------+---------------+
+
+
+HISTORICAL LOOKUP - DECEMBER 2
++----------+----------+-------------------+-------------------+------------+---------------+
+|patient_id|city      |effective_from     |effective_to       |current_flag|source_sequence|
++----------+----------+-------------------+-------------------+------------+---------------+
+|P001      |Vijayawada|2026-12-02 09:00:00|2026-12-03 09:00:00|false       |2              |
+|P002      |Chennai   |2026-12-01 09:00:00|2026-12-03 10:00:00|false       |1              |
+|P003      |Mumbai    |2026-12-01 09:00:00|NULL               |true        |1              |
++----------+----------+-------------------+-------------------+------------+---------------+
+
+
+HISTORICAL LOOKUP - DECEMBER 3
++----------+---------+-------------------+------------+------------+---------------+
+|patient_id|city     |effective_from     |effective_to|current_flag|source_sequence|
++----------+---------+-------------------+------------+------------+---------------+
+|P001      |Bangalore|2026-12-03 09:00:00|NULL        |true        |3              |
+|P003      |Mumbai   |2026-12-01 09:00:00|NULL        |true        |1              |
++----------+---------+-------------------+------------+------------+---------------+
+
+
+DUPLICATE CDC REPLAY TEST
+History before replay : 5
+History after replay  : 5
+Extra records         : 0
+History unchanged     : True
+
+=================================================================
+SCD TYPE 2 VALIDATION RESULTS
+=================================================================
+Initial dimension count                        PASS
+Final dimension count                          PASS
+Current active patients                        PASS
+One current record per active key              PASS
+P001 historical versions                       PASS
+December 1 historical city                     PASS
+December 2 historical city                     PASS
+December 3 historical city                     PASS
+Deleted patient excluded                       PASS
+Deleted patient history preserved              PASS
+Current city preserved                         PASS
+No invalid effective date intervals            PASS
+Exact boundary lookup                          PASS
+Duplicate replay history unchanged             PASS
+CDC event count preserved                      PASS
+Unchanged patient preserved                    PASS
+=================================================================
+ALL 16 SCD TYPE 2 CHECKS PASSED
+=================================================================

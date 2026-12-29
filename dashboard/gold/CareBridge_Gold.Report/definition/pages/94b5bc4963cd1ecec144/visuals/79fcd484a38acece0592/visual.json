@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "79fcd484a38acece0592",
+  "position": {
+    "x": 24,
+    "y": 580,
+    "width": 760,
+    "height": 112,
+    "z": 1000,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_patient_visit_frequency"
+                    }
+                  },
+                  "Property": "visit_count"
+                }
+              },
+              "queryRef": "gold_patient_visit_frequency.visit_count",
+              "nativeQueryRef": "visit_count"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_clinic_scorecard"
+                    }
+                  },
+                  "Property": "Patients"
+                }
+              },
+              "queryRef": "gold_clinic_scorecard.Patients",
+              "nativeQueryRef": "Patients"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Patient visit frequency distribution - all clinics'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

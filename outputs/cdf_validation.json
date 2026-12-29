@@ -1,0 +1,24 @@
+{
+    "change_type_counts": {
+        "update_postimage": 1,
+        "update_preimage": 1,
+        "delete": 1,
+        "insert": 1
+    },
+    "total_change_rows": 4,
+    "final_records": 3,
+    "validation": {
+        "Change Data Feed enabled": true,
+        "Insert captured": true,
+        "Update preimage captured": true,
+        "Update postimage captured": true,
+        "Delete captured": true,
+        "Total change rows": true,
+        "Original city captured": true,
+        "Updated city captured": true,
+        "Deleted patient verified": true,
+        "Inserted patient verified": true,
+        "Final table record count": true,
+        "Delta version history": true
+    }
+}

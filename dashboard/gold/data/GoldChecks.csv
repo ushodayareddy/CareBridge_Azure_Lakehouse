@@ -1,0 +1,19 @@
+check_name,status
+Daily appointment reconciliation,PASS
+Completed appointments,PASS
+Cancelled appointments,PASS
+No-show appointments,PASS
+Clinic scorecard count,PASS
+Visit reconciliation,PASS
+Billing count,PASS
+Unique bills,PASS
+Active patient count,PASS
+Patient history count,PASS
+Corrected revenue,PASS
+Successful collections,PASS
+Net balance,PASS
+Financial equation,PASS
+Payment categories,PASS
+Scorecard revenue reconciliation,PASS
+Null appointment dates,PASS
+Null billing months,PASS

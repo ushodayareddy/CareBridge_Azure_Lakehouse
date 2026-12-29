@@ -1,0 +1,95 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/knikhil/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/knikhil/.ivy2.5.2/jars
+io.delta#delta-spark_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-06332d2f-5cf3-450a-a23f-4133adfd4a11;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.13;4.0.0 in central
+	found io.delta#delta-storage;4.0.0 in central
+	found org.antlr#antlr4-runtime;4.13.1 in central
+:: resolution report :: resolve 89ms :: artifacts dl 2ms
+	:: modules in use:
+	io.delta#delta-spark_2.13;4.0.0 from central in [default]
+	io.delta#delta-storage;4.0.0 from central in [default]
+	org.antlr#antlr4-runtime;4.13.1 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-06332d2f-5cf3-450a-a23f-4133adfd4a11
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/2ms)
+26/12/29 11:47:05 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                [Stage 2:>                                                          (0 + 2) / 2]                                                                                =================================================================
+CAREBRIDGE DATA CLEANING VALIDATION
+=================================================================
+
+RAW INPUT RECORDS
++--------------+----------+---------+--------------------+------------------+---------------+-------------------+
+|Appointment ID|patient_id|clinic_id|appointment_datetime|appointment_status|booking_channel|updated_at         |
++--------------+----------+---------+--------------------+------------------+---------------+-------------------+
+| A001         |P001      |C01      |2026-12-01 10:00:00 | completed        |Online         |2026-12-01 11:00:00|
+|A002          |P002      |C02      |2026-12-01 11:00:00 |cancel            |Walk-in        |2026-12-01 12:00:00|
+|A003          |P003      |C03      |2026-12-01 12:00:00 |no show           |Online         |2026-12-01 13:00:00|
+|A001          |P001      |C01      |2026-12-01 10:00:00 |BOOKED            |Online         |2026-12-01 09:00:00|
+|NULL          |P004      |C04      |2026-12-01 14:00:00 |BOOKED            |Online         |2026-12-01 14:00:00|
+|A005          |P005      |C05      |INVALID_DATE        |BOOKED            |Phone          |2026-12-01 15:00:00|
+|A006          |P006      |C06      |01-12-2026 16:00:00 |Done              |Phone          |2026-12-01 17:00:00|
++--------------+----------+---------+--------------------+------------------+---------------+-------------------+
+
+
+CLEANED UNIQUE RECORDS
++--------------+----------+------------------+--------------------+
+|appointment_id|patient_id|appointment_status|appointment_datetime|
++--------------+----------+------------------+--------------------+
+|A001          |P001      |COMPLETED         |2026-12-01 10:00:00 |
+|A002          |P002      |CANCELLED         |2026-12-01 11:00:00 |
+|A003          |P003      |NO_SHOW           |2026-12-01 12:00:00 |
+|A006          |P006      |COMPLETED         |2026-12-01 16:00:00 |
++--------------+----------+------------------+--------------------+
+
+
+REJECTED RECORDS
++--------------+----------------------------+
+|appointment_id|rejection_reason            |
++--------------+----------------------------+
+|NULL          |MISSING_PRIMARY_KEY         |
+|A005          |INVALID_APPOINTMENT_DATETIME|
++--------------+----------------------------+
+
+
+DUPLICATE RECORDS
++--------------+------------------+-------------------+
+|appointment_id|appointment_status|updated_at         |
++--------------+------------------+-------------------+
+|A001          |BOOKED            |2026-12-01 09:00:00|
++--------------+------------------+-------------------+
+
+
+=================================================================
+DATA QUALITY SUMMARY
+=================================================================
+Total input records : 7
+Unique valid records: 4
+Rejected records    : 2
+Duplicate records   : 1
+
+VALIDATION RESULTS
+Input record count                      PASS
+Unique record count                     PASS
+Rejected record count                   PASS
+Duplicate record count                  PASS
+Latest record retained                  PASS
+Cancellation standardisation            PASS
+No-show standardisation                 PASS
+Alternative date format                 PASS
+Record reconciliation                   PASS
+=================================================================
+ALL 9 CLEANING VALIDATION CHECKS PASSED
+=================================================================

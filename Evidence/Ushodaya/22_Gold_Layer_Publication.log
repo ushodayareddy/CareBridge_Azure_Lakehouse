@@ -1,0 +1,102 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/knikhil/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/knikhil/.ivy2.5.2/jars
+io.delta#delta-spark_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-43d52884-795a-49e6-b146-a9ef31bfd787;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.13;4.0.0 in central
+	found io.delta#delta-storage;4.0.0 in central
+	found org.antlr#antlr4-runtime;4.13.1 in central
+:: resolution report :: resolve 89ms :: artifacts dl 3ms
+	:: modules in use:
+	io.delta#delta-spark_2.13;4.0.0 from central in [default]
+	io.delta#delta-storage;4.0.0 from central in [default]
+	org.antlr#antlr4-runtime;4.13.1 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-43d52884-795a-49e6-b146-a9ef31bfd787
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/2ms)
+26/12/29 14:39:03 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[Stage 121:>                                                        (0 + 2) / 4][Stage 121:============================>                            (2 + 2) / 4]                                                                                [Stage 124:================================================>      (44 + 2) / 50]                                                                                ===========================================================================
+CAREBRIDGE GOLD PUBLICATION QUALITY GATE
+===========================================================================
+clinics                               20    PASS
+patients                            5001    PASS
+appointments                       16000    PASS
+visits                             12000    PASS
+billing                            10000    PASS
+payments                            9500    PASS
+patient_history                     5006    PASS
+billing_reconciliation             10000    PASS
+QUALITY GATE: PASS
+GOLD PUBLICATION AUTHORIZED
+
+GENERATING GOLD ANALYTICS
+
+===========================================================================
+GOLD RECONCILIATION RESULTS
+===========================================================================
+Daily appointment reconciliation                PASS
+Completed appointments                          PASS
+Cancelled appointments                          PASS
+No-show appointments                            PASS
+Clinic scorecard count                          PASS
+Visit reconciliation                            PASS
+Billing count                                   PASS
+Unique bills                                    PASS
+Active patient count                            PASS
+Patient history count                           PASS
+Corrected revenue                               PASS
+Successful collections                          PASS
+Net balance                                     PASS
+Financial equation                              PASS
+Payment categories                              PASS
+Scorecard revenue reconciliation                PASS
+Null appointment dates                          PASS
+Null billing months                             PASS
+
+GOLD FINANCIAL SUMMARY
+Net revenue     : 71123382.00
+Collections     : 63029526.73
+Net balance     : 8093855.27
+
+CLINIC PERFORMANCE PREVIEW
++---------+------------------+------------+-----------+
+|clinic_id|total_appointments|total_visits|net_revenue|
++---------+------------------+------------+-----------+
+|C007     |869               |656         |3836665.10 |
+|C010     |830               |619         |3751398.75 |
+|C012     |847               |635         |3703739.55 |
+|C008     |834               |627         |3688203.90 |
+|C006     |806               |603         |3678649.20 |
+|C003     |775               |607         |3666075.60 |
+|C016     |813               |624         |3662220.75 |
+|C004     |814               |613         |3660636.45 |
+|C011     |813               |619         |3637146.30 |
+|C014     |807               |584         |3559367.35 |
++---------+------------------+------------+-----------+
+only showing top 10 rows
+
+GOLD TABLE PUBLICATION
+daily_appointments                      5,819 records
+appointment_performance                    20 records
+monthly_revenue                            60 records
+billing_reconciliation                 10,000 records
+patient_visit_frequency                 5,001 records
+clinic_scorecard                           20 records
+patient_history                         5,006 records
+===========================================================================
+Gold tables created : 7
+Gold export folder  : outputs/gold_csv/bdc3f75737c5
+ALL 18 GOLD CHECKS PASSED
+GOLD PUBLICATION SUCCESSFUL
+===========================================================================

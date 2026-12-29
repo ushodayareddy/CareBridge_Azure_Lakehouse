@@ -1,0 +1,105 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/knikhil/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/knikhil/.ivy2.5.2/jars
+io.delta#delta-spark_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-f3c3eff3-feff-48f8-ac96-b4d67551b1fe;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.13;4.0.0 in central
+	found io.delta#delta-storage;4.0.0 in central
+	found org.antlr#antlr4-runtime;4.13.1 in central
+:: resolution report :: resolve 91ms :: artifacts dl 3ms
+	:: modules in use:
+	io.delta#delta-spark_2.13;4.0.0 from central in [default]
+	io.delta#delta-storage;4.0.0 from central in [default]
+	org.antlr#antlr4-runtime;4.13.1 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-f3c3eff3-feff-48f8-ac96-b4d67551b1fe
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/2ms)
+26/12/29 11:54:06 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[Stage 0:>                                                          (0 + 2) / 2]                                                                                [Stage 21:=================================================>      (44 + 2) / 50]                                                                                =================================================================
+CAREBRIDGE DELTA MERGE VALIDATION
+=================================================================
+
+STEP 1 - INITIAL FULL LOAD
++--------------+------------------+---------------+
+|appointment_id|appointment_status|source_sequence|
++--------------+------------------+---------------+
+|A001          |BOOKED            |1              |
+|A002          |BOOKED            |1              |
+|A003          |COMPLETED         |1              |
++--------------+------------------+---------------+
+
+
+STEP 2 - INCREMENTAL MERGE
++--------------+------------------+---------------+
+|appointment_id|appointment_status|source_sequence|
++--------------+------------------+---------------+
+|A001          |COMPLETED         |2              |
+|A002          |CANCELLED         |2              |
+|A003          |COMPLETED         |1              |
+|A004          |BOOKED            |1              |
++--------------+------------------+---------------+
+
+
+STEP 3 - DUPLICATE BATCH REPLAY
+Before replay : 4
+After replay  : 4
+Extra records : 0
+
+STEP 4 - OUT-OF-ORDER UPDATE
++--------------+------------------+---------------+
+|appointment_id|appointment_status|source_sequence|
++--------------+------------------+---------------+
+|A001          |COMPLETED         |2              |
+|A002          |CANCELLED         |2              |
+|A003          |COMPLETED         |1              |
+|A004          |BOOKED            |1              |
++--------------+------------------+---------------+
+
+
+STEP 5 - DELTA TABLE HISTORY
++-------+---------+-----------------------+
+|version|operation|timestamp              |
++-------+---------+-----------------------+
+|3      |MERGE    |2026-12-29 06:24:21.125|
+|2      |MERGE    |2026-12-29 06:24:18.992|
+|1      |MERGE    |2026-12-29 06:24:16.549|
+|0      |WRITE    |2026-12-29 06:24:12.754|
++-------+---------+-----------------------+
+
+
+=================================================================
+INCREMENTAL PROCESSING SUMMARY
+=================================================================
+Initial records     : 3
+Incremental records : 3
+After merge         : 4
+After replay        : 4
+Final records       : 4
+
+DELTA MERGE VALIDATION RESULTS
+Initial load count                           PASS
+Incremental load count                       PASS
+New record insertion                         PASS
+Existing record update                       PASS
+Cancellation update                          PASS
+Unchanged record preservation                PASS
+Duplicate replay count                       PASS
+Duplicate replay data integrity              PASS
+Out-of-order update protection               PASS
+Final record count                           PASS
+Business key uniqueness                      PASS
+Delta MERGE history                          PASS
+=================================================================
+ALL 12 DELTA MERGE CHECKS PASSED
+=================================================================

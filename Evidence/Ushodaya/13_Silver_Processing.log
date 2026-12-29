@@ -1,0 +1,125 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/knikhil/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/knikhil/.ivy2.5.2/jars
+io.delta#delta-spark_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-be33dfd4-cb2e-4c10-990a-e54a504d5a49;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.13;4.0.0 in central
+	found io.delta#delta-storage;4.0.0 in central
+	found org.antlr#antlr4-runtime;4.13.1 in central
+:: resolution report :: resolve 89ms :: artifacts dl 3ms
+	:: modules in use:
+	io.delta#delta-spark_2.13;4.0.0 from central in [default]
+	io.delta#delta-storage;4.0.0 from central in [default]
+	org.antlr#antlr4-runtime;4.13.1 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-be33dfd4-cb2e-4c10-990a-e54a504d5a49
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/2ms)
+26/12/29 12:40:10 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[Stage 2:===================>                                     (17 + 2) / 50][Stage 2:===================================>                     (31 + 2) / 50]                                                                                [Stage 122:>                                                        (0 + 2) / 2]                                                                                ================================================================================
+CAREBRIDGE BRONZE TO SILVER TRANSFORMATION
+================================================================================
+
+======================================================================
+PROCESSING DATASET: PATIENTS
+======================================================================
+Bronze records       : 5000
+Silver records       : 5000
+Rejected records     : 0
+Duplicate records    : 0
+Count difference     : 0
+Unique business keys : 5000
+Reconciliation       : PASS
+Silver Delta storage : SUCCESS
+
+======================================================================
+PROCESSING DATASET: CLINICS
+======================================================================
+Bronze records       : 20
+Silver records       : 20
+Rejected records     : 0
+Duplicate records    : 0
+Count difference     : 0
+Unique business keys : 20
+Reconciliation       : PASS
+Silver Delta storage : SUCCESS
+
+======================================================================
+PROCESSING DATASET: APPOINTMENTS
+======================================================================
+Bronze records       : 16000
+Silver records       : 16000
+Rejected records     : 0
+Duplicate records    : 0
+Count difference     : 0
+Unique business keys : 16000
+Reconciliation       : PASS
+Silver Delta storage : SUCCESS
+
+======================================================================
+PROCESSING DATASET: VISITS
+======================================================================
+Bronze records       : 12000
+Silver records       : 12000
+Rejected records     : 0
+Duplicate records    : 0
+Count difference     : 0
+Unique business keys : 12000
+Reconciliation       : PASS
+Silver Delta storage : SUCCESS
+
+======================================================================
+PROCESSING DATASET: BILLING
+======================================================================
+Bronze records       : 10000
+Silver records       : 10000
+Rejected records     : 0
+Duplicate records    : 0
+Count difference     : 0
+Unique business keys : 10000
+Reconciliation       : PASS
+Silver Delta storage : SUCCESS
+
+======================================================================
+PROCESSING DATASET: PAYMENTS
+======================================================================
+Bronze records       : 9500
+Silver records       : 9500
+Rejected records     : 0
+Duplicate records    : 0
+Count difference     : 0
+Unique business keys : 9500
+Reconciliation       : PASS
+Silver Delta storage : SUCCESS
+
+================================================================================
+SILVER LAYER FINAL SUMMARY
+================================================================================
+Dataset             Bronze    Silver    Rejected    Duplicates    Difference
+patients              5000      5000           0             0             0
+clinics                 20        20           0             0             0
+appointments         16000     16000           0             0             0
+visits               12000     12000           0             0             0
+billing              10000     10000           0             0             0
+payments              9500      9500           0             0             0
+================================================================================
+Total Bronze records : 52520
+Total Silver records : 52520
+Total rejected       : 0
+Total duplicates     : 0
+Total difference     : 0
+CDC handled separately: YES
+Reconciliation       : PASS
+Validation report    : outputs/silver_validation.json
+SILVER PROCESSING COMPLETED
+================================================================================

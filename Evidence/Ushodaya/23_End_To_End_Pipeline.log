@@ -1,0 +1,179 @@
+===========================================================================
+CAREBRIDGE HEALTHCARE AZURE LAKEHOUSE
+INTEGRATED END-TO-END PIPELINE
+===========================================================================
+Pipeline Run ID : 20261229_145744_cce59d
+Execution mode  : Local Azure Equivalent
+Start time      : 2026-12-29T09:27:44.504686+00:00
+Required pipeline modules: AVAILABLE
+
+===========================================================================
+STAGE 01 - SOURCE DATASET VERIFICATION
+===========================================================================
+Executing: /Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/bin/python data_generation/verify_carebridge.py
+
+Stage status : PASS
+Duration     : 0.23 seconds
+Evidence     : outputs/pipeline_runs/20261229_145744_cce59d/stage_01.log
+
+===========================================================================
+STAGE 02 - METADATA DRIVEN FULL INGESTION
+===========================================================================
+Executing: /Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/bin/python ingestion/carebridge_ingestion.py full
+
+Stage status : PASS
+Duration     : 0.07 seconds
+Evidence     : outputs/pipeline_runs/20261229_145744_cce59d/stage_02.log
+
+===========================================================================
+STAGE 03 - INGESTION INTEGRITY VERIFICATION
+===========================================================================
+Executing: /Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/bin/python ingestion/carebridge_ingestion.py verify
+
+Stage status : PASS
+Duration     : 0.05 seconds
+Evidence     : outputs/pipeline_runs/20261229_145744_cce59d/stage_03.log
+
+===========================================================================
+STAGE 04 - INCREMENTAL INGESTION
+===========================================================================
+Executing: /Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/bin/python ingestion/carebridge_ingestion.py incremental
+
+Stage status : PASS
+Duration     : 0.05 seconds
+Evidence     : outputs/pipeline_runs/20261229_145744_cce59d/stage_04.log
+
+===========================================================================
+STAGE 05 - BRONZE DELTA PROCESSING
+===========================================================================
+Executing: /Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/bin/python -m processing.bronze_layer
+Reconciliation: PASS
+Reconciliation: PASS
+Reconciliation: PASS
+Reconciliation: PASS
+Reconciliation: PASS
+Reconciliation: PASS
+Reconciliation: PASS
+Total datasets      : 7
+BRONZE INGESTION SUCCESSFUL
+
+Stage status : PASS
+Duration     : 20.04 seconds
+Evidence     : outputs/pipeline_runs/20261229_145744_cce59d/stage_05.log
+
+===========================================================================
+STAGE 06 - SILVER TRANSFORMATION
+===========================================================================
+Executing: /Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/bin/python -m processing.silver_layer
+Reconciliation       : PASS
+Silver Delta storage : SUCCESS
+Reconciliation       : PASS
+Silver Delta storage : SUCCESS
+Reconciliation       : PASS
+Silver Delta storage : SUCCESS
+Reconciliation       : PASS
+Silver Delta storage : SUCCESS
+Reconciliation       : PASS
+Silver Delta storage : SUCCESS
+Reconciliation       : PASS
+Silver Delta storage : SUCCESS
+Reconciliation       : PASS
+SILVER PROCESSING COMPLETED
+
+Stage status : PASS
+Duration     : 35.25 seconds
+Evidence     : outputs/pipeline_runs/20261229_145744_cce59d/stage_06.log
+
+===========================================================================
+STAGE 07 - CDC AND SCD TYPE 2 INTEGRATION
+===========================================================================
+Executing: /Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/bin/python -m processing.actual_cdc_integration
+FINANCIAL RECONCILIATION
+Successful payments  : 63029526.73
+SCD city reconciliation                         PASS
+Successful collections                          PASS
+billing_reconciliation            10000 records
+POST CDC DELTA TABLES CREATED SUCCESSFULLY
+
+Stage status : PASS
+Duration     : 27.7 seconds
+Evidence     : outputs/pipeline_runs/20261229_145744_cce59d/stage_07.log
+
+===========================================================================
+STAGE 08 - POST CDC SILVER EXPORT
+===========================================================================
+Executing: /Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/bin/python -m processing.export_post_cdc
+billing_reconciliation            10,000 records   PASS
+Total datasets exported : 8
+POST CDC EXPORT SUCCESSFUL
+
+Stage status : PASS
+Duration     : 15.6 seconds
+Evidence     : outputs/pipeline_runs/20261229_145744_cce59d/stage_08.log
+
+===========================================================================
+STAGE 09 - INDEPENDENT QUALITY VALIDATION
+===========================================================================
+Executing: /Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/bin/python -m quality.post_cdc_validation --folder outputs/post_cdc_silver --cdc-report outputs/actual_cdc_validation.json --report /Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/outputs/pipeline_runs/20261229_145744_cce59d/quality_validation.json
+"dataset": "billing_reconciliation",
+"successful_payments": "63029526.73",
+"figure": "billing_reconciliation.records",
+"figure": "cdc.successful_payments",
+
+Stage status : PASS
+Duration     : 0.38 seconds
+Evidence     : outputs/pipeline_runs/20261229_145744_cce59d/stage_09.log
+
+===========================================================================
+STAGE 10 - GOLD ANALYTICS PUBLICATION
+===========================================================================
+Executing: /Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/bin/python -m processing.gold_layer
+CAREBRIDGE GOLD PUBLICATION QUALITY GATE
+billing_reconciliation             10000    PASS
+QUALITY GATE: PASS
+GOLD RECONCILIATION RESULTS
+Daily appointment reconciliation                PASS
+Completed appointments                          PASS
+Visit reconciliation                            PASS
+Successful collections                          PASS
+Scorecard revenue reconciliation                PASS
+billing_reconciliation                 10,000 records
+Gold tables created : 7
+GOLD PUBLICATION SUCCESSFUL
+
+Stage status : PASS
+Duration     : 21.7 seconds
+Evidence     : outputs/pipeline_runs/20261229_145744_cce59d/stage_10.log
+
+===========================================================================
+CAREBRIDGE FINAL PIPELINE EXECUTION SUMMARY
+===========================================================================
+01 SOURCE DATASET VERIFICATION               PASS        0.23s
+02 METADATA DRIVEN FULL INGESTION            PASS        0.07s
+03 INGESTION INTEGRITY VERIFICATION          PASS        0.05s
+04 INCREMENTAL INGESTION                     PASS        0.05s
+05 BRONZE DELTA PROCESSING                   PASS       20.04s
+06 SILVER TRANSFORMATION                     PASS       35.25s
+07 CDC AND SCD TYPE 2 INTEGRATION            PASS       27.70s
+08 POST CDC SILVER EXPORT                    PASS       15.60s
+09 INDEPENDENT QUALITY VALIDATION            PASS        0.38s
+10 GOLD ANALYTICS PUBLICATION                PASS       21.70s
+===========================================================================
+Total planned stages : 10
+Executed stages      : 10
+Passed stages        : 10
+Failed stages        : 0
+Overall status       : SUCCESS
+Total duration       : 121.1 seconds
+
+FINAL BUSINESS METRICS
+Gold tables    : 7
+Net revenue    : 71123382.00
+Collections    : 63029526.73
+Net balance    : 8093855.27
+Gold run ID    : ce3d782ff6b2
+Gold CSV path  : outputs/gold_csv/ce3d782ff6b2
+
+Report: outputs/pipeline_runs/20261229_145744_cce59d/pipeline_report.json
+ALL 10 PIPELINE STAGES COMPLETED SUCCESSFULLY
+===========================================================================

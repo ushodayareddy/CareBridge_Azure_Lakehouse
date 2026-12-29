@@ -1,0 +1,56 @@
+[
+    {
+        "dataset": "patients",
+        "bronze": 5000,
+        "silver": 5000,
+        "rejected": 0,
+        "duplicates": 0,
+        "difference": 0,
+        "batch_id": "CAREBRIDGE_BATCH_001"
+    },
+    {
+        "dataset": "clinics",
+        "bronze": 20,
+        "silver": 20,
+        "rejected": 0,
+        "duplicates": 0,
+        "difference": 0,
+        "batch_id": "CAREBRIDGE_BATCH_001"
+    },
+    {
+        "dataset": "appointments",
+        "bronze": 16000,
+        "silver": 16000,
+        "rejected": 0,
+        "duplicates": 0,
+        "difference": 0,
+        "batch_id": "CAREBRIDGE_BATCH_001"
+    },
+    {
+        "dataset": "visits",
+        "bronze": 12000,
+        "silver": 12000,
+        "rejected": 0,
+        "duplicates": 0,
+        "difference": 0,
+        "batch_id": "CAREBRIDGE_BATCH_001"
+    },
+    {
+        "dataset": "billing",
+        "bronze": 10000,
+        "silver": 10000,
+        "rejected": 0,
+        "duplicates": 0,
+        "difference": 0,
+        "batch_id": "CAREBRIDGE_BATCH_001"
+    },
+    {
+        "dataset": "payments",
+        "bronze": 9500,
+        "silver": 9500,
+        "rejected": 0,
+        "duplicates": 0,
+        "difference": 0,
+        "batch_id": "CAREBRIDGE_BATCH_001"
+    }
+]
