@@ -1,0 +1,87 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "79832ba2decec7862f08",
+  "position": {
+    "x": 730,
+    "y": 550,
+    "width": 526,
+    "height": 142,
+    "z": 1000,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activity"
+                    }
+                  },
+                  "Property": "Control comparisons"
+                }
+              },
+              "queryRef": "Activity.Control comparisons",
+              "nativeQueryRef": "Control comparisons"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activity"
+                    }
+                  },
+                  "Property": "Matching controls"
+                }
+              },
+              "queryRef": "Activity.Matching controls",
+              "nativeQueryRef": "Matching controls"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activity"
+                    }
+                  },
+                  "Property": "Mismatching controls"
+                }
+              },
+              "queryRef": "Activity.Mismatching controls",
+              "nativeQueryRef": "Mismatching controls"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Reported financial controls'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

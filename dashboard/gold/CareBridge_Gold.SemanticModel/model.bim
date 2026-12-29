@@ -1,0 +1,765 @@
+{
+  "name": "CareBridge_Gold",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "gold_daily_appointments",
+        "columns": [
+          {
+            "name": "appointment_date",
+            "dataType": "dateTime",
+            "sourceColumn": "appointment_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "clinic_id",
+            "dataType": "string",
+            "sourceColumn": "clinic_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "clinic_name",
+            "dataType": "string",
+            "sourceColumn": "clinic_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "clinic_city",
+            "dataType": "string",
+            "sourceColumn": "clinic_city",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "booking_channel",
+            "dataType": "string",
+            "sourceColumn": "booking_channel",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "total_appointments",
+            "dataType": "int64",
+            "sourceColumn": "total_appointments",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "batch_id",
+            "dataType": "string",
+            "sourceColumn": "batch_id",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "gold_daily_appointments",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Bytes = File.Contents(GoldFolder & \"\\gold_daily_appointments.csv\"),",
+                "  Csv = Csv.Document(Bytes, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "  Typed = Table.TransformColumnTypes(Headers, {{\"appointment_date\", type datetime}, {\"clinic_id\", type text}, {\"clinic_name\", type text}, {\"clinic_city\", type text}, {\"booking_channel\", type text}, {\"total_appointments\", Int64.Type}, {\"batch_id\", type text}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "gold_appointment_performance",
+        "columns": [
+          {
+            "name": "clinic_id",
+            "dataType": "string",
+            "sourceColumn": "clinic_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "clinic_name",
+            "dataType": "string",
+            "sourceColumn": "clinic_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "total_appointments",
+            "dataType": "int64",
+            "sourceColumn": "total_appointments",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "completed",
+            "dataType": "int64",
+            "sourceColumn": "completed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cancelled",
+            "dataType": "int64",
+            "sourceColumn": "cancelled",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "no_show",
+            "dataType": "int64",
+            "sourceColumn": "no_show",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "completed_rate",
+            "dataType": "decimal",
+            "sourceColumn": "completed_rate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cancelled_rate",
+            "dataType": "decimal",
+            "sourceColumn": "cancelled_rate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "no_show_rate",
+            "dataType": "decimal",
+            "sourceColumn": "no_show_rate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "batch_id",
+            "dataType": "string",
+            "sourceColumn": "batch_id",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "gold_appointment_performance",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Bytes = File.Contents(GoldFolder & \"\\gold_appointment_performance.csv\"),",
+                "  Csv = Csv.Document(Bytes, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "  Typed = Table.TransformColumnTypes(Headers, {{\"clinic_id\", type text}, {\"clinic_name\", type text}, {\"total_appointments\", Int64.Type}, {\"completed\", Int64.Type}, {\"cancelled\", Int64.Type}, {\"no_show\", Int64.Type}, {\"completed_rate\", type number}, {\"cancelled_rate\", type number}, {\"no_show_rate\", type number}, {\"batch_id\", type text}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "gold_monthly_revenue",
+        "columns": [
+          {
+            "name": "bill_month",
+            "dataType": "string",
+            "sourceColumn": "bill_month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "clinic_id",
+            "dataType": "string",
+            "sourceColumn": "clinic_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "clinic_name",
+            "dataType": "string",
+            "sourceColumn": "clinic_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "gross_revenue",
+            "dataType": "decimal",
+            "sourceColumn": "gross_revenue",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "total_discount",
+            "dataType": "decimal",
+            "sourceColumn": "total_discount",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "net_revenue",
+            "dataType": "decimal",
+            "sourceColumn": "net_revenue",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "collections",
+            "dataType": "decimal",
+            "sourceColumn": "collections",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "net_balance",
+            "dataType": "decimal",
+            "sourceColumn": "net_balance",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "batch_id",
+            "dataType": "string",
+            "sourceColumn": "batch_id",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "gold_monthly_revenue",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Bytes = File.Contents(GoldFolder & \"\\gold_monthly_revenue.csv\"),",
+                "  Csv = Csv.Document(Bytes, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "  Typed = Table.TransformColumnTypes(Headers, {{\"bill_month\", type text}, {\"clinic_id\", type text}, {\"clinic_name\", type text}, {\"gross_revenue\", Currency.Type}, {\"total_discount\", Currency.Type}, {\"net_revenue\", Currency.Type}, {\"collections\", Currency.Type}, {\"net_balance\", Currency.Type}, {\"batch_id\", type text}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "gold_billing_reconciliation",
+        "columns": [
+          {
+            "name": "bill_id",
+            "dataType": "string",
+            "sourceColumn": "bill_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "clinic_id",
+            "dataType": "string",
+            "sourceColumn": "clinic_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "clinic_name",
+            "dataType": "string",
+            "sourceColumn": "clinic_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "net_amount",
+            "dataType": "decimal",
+            "sourceColumn": "net_amount",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "paid_amount",
+            "dataType": "decimal",
+            "sourceColumn": "paid_amount",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "balance",
+            "dataType": "decimal",
+            "sourceColumn": "balance",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "payment_category",
+            "dataType": "string",
+            "sourceColumn": "payment_category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "batch_id",
+            "dataType": "string",
+            "sourceColumn": "batch_id",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "gold_billing_reconciliation",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Bytes = File.Contents(GoldFolder & \"\\gold_billing_reconciliation.csv\"),",
+                "  Csv = Csv.Document(Bytes, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "  Typed = Table.TransformColumnTypes(Headers, {{\"bill_id\", type text}, {\"clinic_id\", type text}, {\"clinic_name\", type text}, {\"net_amount\", Currency.Type}, {\"paid_amount\", Currency.Type}, {\"balance\", Currency.Type}, {\"payment_category\", type text}, {\"batch_id\", type text}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "gold_patient_visit_frequency",
+        "columns": [
+          {
+            "name": "patient_id",
+            "dataType": "string",
+            "sourceColumn": "patient_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "visit_count",
+            "dataType": "int64",
+            "sourceColumn": "visit_count",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "batch_id",
+            "dataType": "string",
+            "sourceColumn": "batch_id",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "gold_patient_visit_frequency",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Bytes = File.Contents(GoldFolder & \"\\gold_patient_visit_frequency.csv\"),",
+                "  Csv = Csv.Document(Bytes, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "  Typed = Table.TransformColumnTypes(Headers, {{\"patient_id\", type text}, {\"visit_count\", Int64.Type}, {\"batch_id\", type text}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "gold_clinic_scorecard",
+        "columns": [
+          {
+            "name": "clinic_id",
+            "dataType": "string",
+            "sourceColumn": "clinic_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "clinic_name",
+            "dataType": "string",
+            "sourceColumn": "clinic_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "clinic_city",
+            "dataType": "string",
+            "sourceColumn": "clinic_city",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "total_appointments",
+            "dataType": "int64",
+            "sourceColumn": "total_appointments",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "completed",
+            "dataType": "int64",
+            "sourceColumn": "completed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cancelled",
+            "dataType": "int64",
+            "sourceColumn": "cancelled",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "no_show",
+            "dataType": "int64",
+            "sourceColumn": "no_show",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "completed_rate",
+            "dataType": "decimal",
+            "sourceColumn": "completed_rate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cancelled_rate",
+            "dataType": "decimal",
+            "sourceColumn": "cancelled_rate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "no_show_rate",
+            "dataType": "decimal",
+            "sourceColumn": "no_show_rate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "total_visits",
+            "dataType": "int64",
+            "sourceColumn": "total_visits",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "net_revenue",
+            "dataType": "decimal",
+            "sourceColumn": "net_revenue",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "collections",
+            "dataType": "decimal",
+            "sourceColumn": "collections",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "net_balance",
+            "dataType": "decimal",
+            "sourceColumn": "net_balance",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "batch_id",
+            "dataType": "string",
+            "sourceColumn": "batch_id",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "gold_clinic_scorecard",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Bytes = File.Contents(GoldFolder & \"\\gold_clinic_scorecard.csv\"),",
+                "  Csv = Csv.Document(Bytes, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "  Typed = Table.TransformColumnTypes(Headers, {{\"clinic_id\", type text}, {\"clinic_name\", type text}, {\"clinic_city\", type text}, {\"region\", type text}, {\"total_appointments\", Int64.Type}, {\"completed\", Int64.Type}, {\"cancelled\", Int64.Type}, {\"no_show\", Int64.Type}, {\"completed_rate\", type number}, {\"cancelled_rate\", type number}, {\"no_show_rate\", type number}, {\"total_visits\", Int64.Type}, {\"net_revenue\", Currency.Type}, {\"collections\", Currency.Type}, {\"net_balance\", Currency.Type}, {\"batch_id\", type text}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total appointments",
+            "expression": "SUM(gold_clinic_scorecard[total_appointments])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Completed appointments",
+            "expression": "SUM(gold_clinic_scorecard[completed])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cancelled appointments",
+            "expression": "SUM(gold_clinic_scorecard[cancelled])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "No-show appointments",
+            "expression": "SUM(gold_clinic_scorecard[no_show])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Daily appointments",
+            "expression": "SUM(gold_daily_appointments[total_appointments])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Total visits",
+            "expression": "SUM(gold_clinic_scorecard[total_visits])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Visit frequency",
+            "expression": "SUM(gold_patient_visit_frequency[visit_count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Completion rate",
+            "expression": "DIVIDE([Completed appointments], [Total appointments])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Cancellation rate",
+            "expression": "DIVIDE([Cancelled appointments], [Total appointments])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "No-show rate",
+            "expression": "DIVIDE([No-show appointments], [Total appointments])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Gross revenue",
+            "expression": "SUM(gold_monthly_revenue[gross_revenue])",
+            "formatString": "\"₹\"#,##0.00"
+          },
+          {
+            "name": "Total discounts",
+            "expression": "SUM(gold_monthly_revenue[total_discount])",
+            "formatString": "\"₹\"#,##0.00"
+          },
+          {
+            "name": "Net revenue",
+            "expression": "SUM(gold_monthly_revenue[net_revenue])",
+            "formatString": "\"₹\"#,##0.00"
+          },
+          {
+            "name": "Successful collections",
+            "expression": "SUM(gold_monthly_revenue[collections])",
+            "formatString": "\"₹\"#,##0.00"
+          },
+          {
+            "name": "Net balance",
+            "expression": "SUM(gold_monthly_revenue[net_balance])",
+            "formatString": "\"₹\"#,##0.00"
+          },
+          {
+            "name": "Bills",
+            "expression": "COUNTROWS(gold_billing_reconciliation)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Patients",
+            "expression": "COUNTROWS(gold_patient_visit_frequency)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Gold checks",
+            "expression": "COUNTROWS(GoldChecks)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Failed Gold checks",
+            "expression": "CALCULATE(COUNTROWS(GoldChecks), GoldChecks[status] <> \"PASS\") + 0",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Financial equation difference",
+            "expression": "[Net revenue] - [Successful collections] - [Net balance]",
+            "formatString": "\"₹\"#,##0.00"
+          }
+        ]
+      },
+      {
+        "name": "gold_patient_history",
+        "columns": [
+          {
+            "name": "patient_id",
+            "dataType": "string",
+            "sourceColumn": "patient_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "effective_from",
+            "dataType": "dateTime",
+            "sourceColumn": "effective_from",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "effective_to",
+            "dataType": "dateTime",
+            "sourceColumn": "effective_to",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "current_flag",
+            "dataType": "boolean",
+            "sourceColumn": "current_flag",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_sequence",
+            "dataType": "int64",
+            "sourceColumn": "source_sequence",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "batch_id",
+            "dataType": "string",
+            "sourceColumn": "batch_id",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "gold_patient_history",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Bytes = File.Contents(GoldFolder & \"\\gold_patient_history.csv\"),",
+                "  Csv = Csv.Document(Bytes, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "  Typed = Table.TransformColumnTypes(Headers, {{\"patient_id\", type text}, {\"city\", type text}, {\"effective_from\", type datetime}, {\"effective_to\", type datetime}, {\"current_flag\", type logical}, {\"source_sequence\", Int64.Type}, {\"batch_id\", type text}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimClinic",
+        "columns": [
+          {
+            "name": "clinic_id",
+            "dataType": "string",
+            "sourceColumn": "clinic_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "clinic_name",
+            "dataType": "string",
+            "sourceColumn": "clinic_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "clinic_city",
+            "dataType": "string",
+            "sourceColumn": "clinic_city",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimClinic",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Bytes = File.Contents(GoldFolder & \"\\DimClinic.csv\"),",
+                "  Csv = Csv.Document(Bytes, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "  Typed = Table.TransformColumnTypes(Headers, {{\"clinic_id\", type text}, {\"clinic_name\", type text}, {\"clinic_city\", type text}, {\"region\", type text}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "GoldChecks",
+        "columns": [
+          {
+            "name": "check_name",
+            "dataType": "string",
+            "sourceColumn": "check_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "GoldChecks",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Bytes = File.Contents(GoldFolder & \"\\GoldChecks.csv\"),",
+                "  Csv = Csv.Document(Bytes, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "  Typed = Table.TransformColumnTypes(Headers, {{\"check_name\", type text}, {\"status\", type text}}, \"en-US\")",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Clinic_gold_clinic_scorecard",
+        "fromTable": "gold_clinic_scorecard",
+        "fromColumn": "clinic_id",
+        "toTable": "DimClinic",
+        "toColumn": "clinic_id",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Clinic_gold_daily_appointments",
+        "fromTable": "gold_daily_appointments",
+        "fromColumn": "clinic_id",
+        "toTable": "DimClinic",
+        "toColumn": "clinic_id",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Clinic_gold_appointment_performance",
+        "fromTable": "gold_appointment_performance",
+        "fromColumn": "clinic_id",
+        "toTable": "DimClinic",
+        "toColumn": "clinic_id",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Clinic_gold_monthly_revenue",
+        "fromTable": "gold_monthly_revenue",
+        "fromColumn": "clinic_id",
+        "toTable": "DimClinic",
+        "toColumn": "clinic_id",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Clinic_gold_billing_reconciliation",
+        "fromTable": "gold_billing_reconciliation",
+        "fromColumn": "clinic_id",
+        "toTable": "DimClinic",
+        "toColumn": "clinic_id",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "GoldFolder",
+        "kind": "m",
+        "expression": "\"C:\\CareBridge\\dashboard\\gold\\data\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "c508d1347d7d3856f3db",
+  "position": {
+    "x": 800,
+    "y": 282,
+    "width": 456,
+    "height": 410,
+    "z": 1000,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_billing_reconciliation"
+                    }
+                  },
+                  "Property": "payment_category"
+                }
+              },
+              "queryRef": "gold_billing_reconciliation.payment_category",
+              "nativeQueryRef": "payment_category"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_clinic_scorecard"
+                    }
+                  },
+                  "Property": "Bills"
+                }
+              },
+              "queryRef": "gold_clinic_scorecard.Bills",
+              "nativeQueryRef": "Bills"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bills by payment category'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

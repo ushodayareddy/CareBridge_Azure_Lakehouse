@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "67aadb4c72a0f6120c39",
+  "displayName": "Data Quality & Reconciliation",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

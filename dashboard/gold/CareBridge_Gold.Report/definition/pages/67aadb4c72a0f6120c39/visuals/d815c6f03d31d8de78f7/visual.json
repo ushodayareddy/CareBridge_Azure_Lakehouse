@@ -1,0 +1,65 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "d815c6f03d31d8de78f7",
+  "position": {
+    "x": 24,
+    "y": 164,
+    "width": 1232,
+    "height": 106,
+    "z": 1000,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_clinic_scorecard"
+                    }
+                  },
+                  "Property": "Gold checks"
+                }
+              },
+              "queryRef": "gold_clinic_scorecard.Gold checks",
+              "nativeQueryRef": "Gold checks"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_clinic_scorecard"
+                    }
+                  },
+                  "Property": "Failed Gold checks"
+                }
+              },
+              "queryRef": "gold_clinic_scorecard.Failed Gold checks",
+              "nativeQueryRef": "Failed Gold checks"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_clinic_scorecard"
+                    }
+                  },
+                  "Property": "Financial equation difference"
+                }
+              },
+              "queryRef": "gold_clinic_scorecard.Financial equation difference",
+              "nativeQueryRef": "Financial equation difference"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
