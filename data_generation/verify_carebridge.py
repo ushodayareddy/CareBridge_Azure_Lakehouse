@@ -2,34 +2,46 @@
 import argparse
 import csv
 import hashlib
+import io
 import json
 from decimal import Decimal
 from pathlib import Path
 try:
     from .generate_carebridge import SCHEMAS
+    from .carebridge_contract import bounded_read, strict_json, validate_cdc
 except ImportError:
     from generate_carebridge import SCHEMAS
+    from carebridge_contract import bounded_read, strict_json, validate_cdc
 
 def require(condition, message):
     if not condition: raise ValueError(message)
 def verify(root):
-    root=Path(root); landing=root/"data"/"landing"
-    manifest=json.loads((root/"metadata"/"jyosthna_source_manifest.json").read_text(encoding="utf-8"))
+    root=Path(root).resolve()
+    landing=(root/"data"/"landing").resolve()
+    require(landing.is_relative_to(root), "Landing path escapes repository")
+    manifest_path=(root/"metadata"/"jyosthna_source_manifest.json").resolve()
+    require(manifest_path.is_relative_to(root), "Manifest path escapes repository")
+    manifest=strict_json(bounded_read(manifest_path))
+    expected_names={f"{name}.csv" for name in SCHEMAS} | {"cdc_changes.json"}
+    require(isinstance(manifest.get("datasets"),dict) and set(manifest["datasets"])==expected_names,
+            "Manifest must contain exactly the seven expected dataset basenames")
     tables={}
     for name, spec in manifest["datasets"].items():
-        file=landing/name
-        require(hashlib.sha256(file.read_bytes()).hexdigest()==spec["sha256"],f"Checksum mismatch: {name}")
-        if file.suffix==".csv":
-            with file.open(encoding="utf-8",newline="") as f:
-                reader=csv.DictReader(f)
-                require(reader.fieldnames==SCHEMAS[file.stem],f"Schema mismatch: {name}")
-                rows=list(reader)
-            require(all(len(r)==len(SCHEMAS[file.stem]) and None not in r and all(v not in ("",None) for v in r.values()) for r in rows),f"Missing or extra field: {name}")
-            key=SCHEMAS[file.stem][0]
+        file=(landing/name).resolve()
+        require(file.is_relative_to(landing), "Dataset path escapes landing")
+        content=bounded_read(file)
+        require(hashlib.sha256(content).hexdigest()==spec["sha256"],f"Checksum mismatch: {name}")
+        if name.endswith(".csv"):
+            reader=csv.DictReader(io.StringIO(content.decode("utf-8"),newline=""),strict=True)
+            require(reader.fieldnames==SCHEMAS[Path(name).stem],f"Schema mismatch: {name}")
+            rows=list(reader)
+            require(all(len(r)==len(SCHEMAS[Path(name).stem]) and None not in r and all(v not in ("",None) for v in r.values()) for r in rows),f"Missing or extra field: {name}")
+            key=SCHEMAS[Path(name).stem][0]
             require(len({r[key] for r in rows})==len(rows),f"Duplicate business key: {name}")
-            tables[file.stem]=rows
-        else: rows=json.loads(file.read_text(encoding="utf-8"))
-        require(len(rows)==spec["rows"],f"Row count mismatch: {name}")
+            tables[Path(name).stem]=rows
+        else:
+            rows=validate_cdc(strict_json(content))
+        require(type(spec["rows"]) is int and len(rows)==spec["rows"],f"Row count mismatch: {name}")
         print(f"PASS {name}: {len(rows):,} records, SHA-256 verified")
     p={r["patient_id"] for r in tables["patients"]}; c={r["clinic_id"] for r in tables["clinics"]}
     a={r["appointment_id"]:r for r in tables["appointments"]}; v={r["visit_id"]:r for r in tables["visits"]}

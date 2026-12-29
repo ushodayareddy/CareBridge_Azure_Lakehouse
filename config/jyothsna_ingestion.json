@@ -125,6 +125,7 @@
   ],
   "max_attempts": 3,
   "retry_delay_seconds": 0.2,
+  "min_free_bytes": 67108864,
   "initial_manifest": "metadata/jyosthna_source_manifest.json",
   "archive_root": "data/landing/_archive",
   "bronze_root": "data/bronze",

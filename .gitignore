@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Jyothsna Day08 generated runtime (keep original source files tracked)
+/data/landing/_archive/source=*/ingest_date=*/batch_id=jyothsna-*/
+/data/bronze/source=*/ingest_date=*/batch_id=jyothsna-*/
+/data/quarantine/jyothsna_ingestion/
+/checkpoints/jyothsna_ingestion.sqlite3*
+/checkpoints/.jyothsna_ingestion.lock
+/logs/jyothsna/
+/outputs/jyothsna/
+**/__pycache__/

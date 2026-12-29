@@ -1,0 +1,62 @@
+=== Fresh corrected reference: baseline verifier ===
+PASS patients.csv: 5,000 records, SHA-256 verified
+PASS appointments.csv: 16,000 records, SHA-256 verified
+PASS visits.csv: 12,000 records, SHA-256 verified
+PASS billing.csv: 10,000 records, SHA-256 verified
+PASS payments.csv: 9,500 records, SHA-256 verified
+PASS clinics.csv: 20 records, SHA-256 verified
+PASS cdc_changes.json: 11 records, SHA-256 verified
+PASS all baseline primary keys, foreign keys, synthetic identifiers and billing arithmetic
+PASS finance control totals: {'gross_amount': '76922959.00', 'discount_amount': '5799427.00', 'net_amount': '71123532.00'}
+PASS all dataset integrity checks
+=== Fresh corrected reference: committed state ===
+PASS verified 7 committed batches across 7 sources; raw/Bronze hashes and watermark ledger consistent
+PASS aggregate Bronze rows: 52531
+=== Fresh corrected reference: unchanged incremental ===
+{"source": "patients", "status": "SKIPPED_UNCHANGED", "rows_read": 5000, "rows_written": 0, "watermark": "2026-12-14T17:52:00.000000+00:00"}
+{"source": "appointments", "status": "SKIPPED_UNCHANGED", "rows_read": 16000, "rows_written": 0, "watermark": "2026-12-28T10:00:00.000000+00:00"}
+{"source": "visits", "status": "SKIPPED_UNCHANGED", "rows_read": 12000, "rows_written": 0, "watermark": "2026-12-18T18:19:00.000000+00:00"}
+{"source": "billing", "status": "SKIPPED_UNCHANGED", "rows_read": 10000, "rows_written": 0, "watermark": "2026-12-18T18:49:00.000000+00:00"}
+{"source": "payments", "status": "SKIPPED_UNCHANGED", "rows_read": 9500, "rows_written": 0, "watermark": "2026-12-18T19:29:00.000000+00:00"}
+{"source": "clinics", "status": "SKIPPED_UNCHANGED", "rows_read": 20, "rows_written": 0, "watermark": null}
+{"source": "cdc_changes", "status": "SKIPPED_UNCHANGED", "rows_read": 11, "rows_written": 0, "watermark": "1008"}
+RUN dd8fab5ac58145beb26a24c762800148 rows_written 0 status PASS
+=== Governance ===
+PASS analytics-safe baseline projection: 5,000 rows; full_name and date_of_birth excluded
+PASS DENIED: analytics cannot access landing
+PASS DENIED: analytics cannot access bronze
+PASS analytics allowed reporting view with columns: patient_id, city, registration_date, source_system, updated_at
+PASS simulated governance checks; OS/real Azure permissions are not configured
+=== Recovery drills ===
+{"source": "patients", "status": "PASS", "batch_id": "jyothsna-1f13c09acd0744ff8e16cbe473aac553", "rows_read": 5000, "rows_written": 5000, "late_or_tied_rows": 0, "watermark_before": null, "watermark": "2026-12-14T17:52:00.000000+00:00"}
+RUN 14df93c8613849b2b74989039d8416f5 rows_written 5000 status PASS
+BASELINE committed watermark: 2026-12-14T17:52:00.000000+00:00 Bronze rows: 5000
+{"source": "patients", "status": "FAIL", "rows_written": 0, "error": "INJECTED_BEFORE_WATERMARK_COMMIT"}
+RUN ffaead24c96142b983a6f754c4ba9128 rows_written 0 status FAIL
+PASS WATERMARK_FAILURE: injected future watermark discarded; failed batch committed 0 rows
+{"source": "patients", "status": "PASS", "batch_id": "jyothsna-5a98ecf1a8e3470f871f61c061defd62", "rows_read": 5003, "rows_written": 4, "late_or_tied_rows": 2, "watermark_before": "2026-12-14T17:52:00.000000+00:00", "watermark": "2026-12-28T18:01:00.000000+00:00"}
+RUN c2edb21a82ce4420b195948c6edc5751 rows_written 4 status PASS
+PASS WATERMARK_RECOVERY: 4 changed/new rows recovered (2 tied/late), no records skipped
+{"source": "patients", "status": "SKIPPED_UNCHANGED", "rows_read": 5003, "rows_written": 0, "watermark": "2026-12-28T18:01:00.000000+00:00"}
+RUN ddc79528aed54b3eb98a899c682e97b2 rows_written 0 status PASS
+PASS INCREMENTAL_REPLAY: 0 additional rows
+{"source": "patients", "status": "FAIL", "rows_written": 0, "error": "SCHEMA_DRIFT: CSV header differs from configured ordered schema"}
+RUN 16e10603466147c295e0ee031190f0d9 rows_written 0 status FAIL
+PASS SCHEMA_DRIFT: unauthorized header rename quarantined; committed outputs and watermark unchanged
+{"source": "patients", "status": "SKIPPED_UNCHANGED", "rows_read": 5003, "rows_written": 0, "watermark": "2026-12-28T18:01:00.000000+00:00"}
+RUN d66f842f90a34581ba4e20f4183ba971 rows_written 0 status PASS
+PASS verified 2 committed batches across 1 sources; raw/Bronze hashes and watermark ledger consistent
+PASS aggregate Bronze rows: 5004
+PASS SCHEMA_RECOVERY: corrected rerun has 0 duplicates
+ALL ISOLATED RECOVERY DRILLS PASSED; TEAM BASELINE UNCHANGED
+=== Existing pre-correction baseline after upgrade ===
+PASS verified 7 committed batches across 7 sources; raw/Bronze hashes and watermark ledger consistent
+PASS aggregate Bronze rows: 52531
+{"source": "patients", "status": "SKIPPED_UNCHANGED", "rows_read": 5000, "rows_written": 0, "watermark": "2026-12-14T17:52:00.000000+00:00"}
+{"source": "appointments", "status": "SKIPPED_UNCHANGED", "rows_read": 16000, "rows_written": 0, "watermark": "2026-12-28T10:00:00.000000+00:00"}
+{"source": "visits", "status": "SKIPPED_UNCHANGED", "rows_read": 12000, "rows_written": 0, "watermark": "2026-12-18T18:19:00.000000+00:00"}
+{"source": "billing", "status": "SKIPPED_UNCHANGED", "rows_read": 10000, "rows_written": 0, "watermark": "2026-12-18T18:49:00.000000+00:00"}
+{"source": "payments", "status": "SKIPPED_UNCHANGED", "rows_read": 9500, "rows_written": 0, "watermark": "2026-12-18T19:29:00.000000+00:00"}
+{"source": "clinics", "status": "SKIPPED_UNCHANGED", "rows_read": 20, "rows_written": 0, "watermark": null}
+{"source": "cdc_changes", "status": "SKIPPED_UNCHANGED", "rows_read": 11, "rows_written": 0, "watermark": "1008"}
+RUN 3194c8a842b34217897e9f89de57dd55 rows_written 0 status PASS

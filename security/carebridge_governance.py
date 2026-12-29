@@ -35,6 +35,16 @@ def authorize(root,role,zone,relative):
 def read_zone(root,role,zone,relative):
     return authorize(root,role,zone,relative).read_bytes()
 
+# Immutable minimum privacy floor: policy edits cannot expose these fields.
+RESTRICTED = {"full_name", "date_of_birth"}
+REPORTING_COLUMNS = {"patient_id","city","registration_date","source_system","updated_at"}
+
+def spreadsheet_safe(value):
+    # Spreadsheet quoting alone is not sufficient; guard even after whitespace.
+    if isinstance(value, str) and (value.lstrip().startswith(("=", "+", "-", "@")) or value.startswith(("\t", "\r", "\n"))):
+        return "'" + value
+    return value
+
 def export_reporting(root):
     root=Path(root).resolve();p=policy(root)
     # Restricted baseline demonstration projection, not a Silver/Gold table;
@@ -42,7 +52,13 @@ def export_reporting(root):
     data=read_zone(root,"ingestion","landing","patients.csv")
     reader=csv.DictReader(io.StringIO(data.decode("utf-8-sig"),newline=""))
     cols=p["patient_reporting_allowlist"]
-    if not set(cols).issubset(reader.fieldnames or []):raise ValueError("Missing reporting column")
+    restricted=RESTRICTED | set(p["restricted_patient_columns"])
+    if not isinstance(cols,list) or not cols or any(not isinstance(c,str) for c in cols):
+        raise ValueError("Invalid reporting allowlist")
+    if len(set(cols))!=len(cols) or set(cols)&restricted or not set(cols)<=REPORTING_COLUMNS:
+        raise ValueError("Reporting allowlist contains a forbidden or duplicate column")
+    if reader.fieldnames is None or len(set(reader.fieldnames))!=len(reader.fieldnames) or not set(cols)<=set(reader.fieldnames):
+        raise ValueError("Invalid source header or missing reporting column")
     target=root/"outputs/jyothsna/reporting/patients_public.csv"
     target.parent.mkdir(parents=True,exist_ok=True)
     fd,tmp=tempfile.mkstemp(dir=target.parent,prefix=".reporting-")
@@ -50,7 +66,11 @@ def export_reporting(root):
         with os.fdopen(fd,"w",encoding="utf-8",newline="") as f:
             w=csv.DictWriter(f,fieldnames=cols,extrasaction="ignore",lineterminator="\n")
             w.writeheader();count=0
-            for row in reader:w.writerow(row);count+=1
+            for row in reader:
+                if None in row or any(row.get(col) is None for col in cols):
+                    raise ValueError("Malformed reporting source row")
+                w.writerow({c:spreadsheet_safe(row[c]) for c in cols})
+                count+=1
             f.flush();os.fsync(f.fileno())
         os.replace(tmp,target)
     finally:Path(tmp).unlink(missing_ok=True)
