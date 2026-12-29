@@ -1,0 +1,21 @@
+test_batch_identity_and_stale_reconciliation (test_mission_e.MissionETest.test_batch_identity_and_stale_reconciliation) ... ok
+test_clean_batch_and_weighted_scorecard (test_mission_e.MissionETest.test_clean_batch_and_weighted_scorecard) ... ok
+test_cli_artifacts_and_no_overwrite (test_mission_e.MissionETest.test_cli_artifacts_and_no_overwrite) ... ok
+test_corrected_rerun_and_partial_failure (test_mission_e.MissionETest.test_corrected_rerun_and_partial_failure) ... ok
+test_dates_status_and_required_business_fields (test_mission_e.MissionETest.test_dates_status_and_required_business_fields) ... ok
+test_financial_checks_and_quarantine (test_mission_e.MissionETest.test_financial_checks_and_quarantine) ... ok
+test_financial_tolerance_and_negative_discount (test_mission_e.MissionETest.test_financial_tolerance_and_negative_discount) ... ok
+test_foreign_keys_and_visit_consistency (test_mission_e.MissionETest.test_foreign_keys_and_visit_consistency) ... ok
+test_incremental_parent_references (test_mission_e.MissionETest.test_incremental_parent_references) ... ok
+test_missing_status_contract_and_dataset_block (test_mission_e.MissionETest.test_missing_status_contract_and_dataset_block) ... ok
+test_null_and_duplicate_keys_for_all_datasets (test_mission_e.MissionETest.test_null_and_duplicate_keys_for_all_datasets) ... ok
+test_offsetting_billing_differences_do_not_hide_mismatches (test_mission_e.MissionETest.test_offsetting_billing_differences_do_not_hide_mismatches) ... ok
+test_reconciliation_keys_financial_and_missing_targets (test_mission_e.MissionETest.test_reconciliation_keys_financial_and_missing_targets) ... ok
+test_rejected_duplicate_and_documented_filter_accounting (test_mission_e.MissionETest.test_rejected_duplicate_and_documented_filter_accounting) ... ok
+test_reporting_safe_target_and_cli (test_mission_e.MissionETest.test_reporting_safe_target_and_cli) ... ok
+test_warning_late_and_format_do_not_reject (test_mission_e.MissionETest.test_warning_late_and_format_do_not_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.352s
+
+OK

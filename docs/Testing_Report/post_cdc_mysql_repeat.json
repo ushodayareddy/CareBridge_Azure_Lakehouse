@@ -1,0 +1,26 @@
+{
+  "status": "EXISTING_VERIFIED",
+  "counts": {
+    "clinics": 20,
+    "patients": 5001,
+    "appointments": 16000,
+    "visits": 12000,
+    "billing": 10000,
+    "payments": 9500,
+    "patient_history": 5006,
+    "billing_reconciliation": 10000
+  },
+  "figures": {
+    "corrected_revenue": "71123382.00",
+    "successful_payments": "63029526.73",
+    "net_balance": "8093855.27",
+    "history_rows": 5006,
+    "active_patients": 5001,
+    "payment_categories": {
+      "FULLY_PAID": 8499,
+      "PARTIALLY_PAID": 300,
+      "OVERPAID": 201,
+      "UNPAID": 1000
+    }
+  }
+}

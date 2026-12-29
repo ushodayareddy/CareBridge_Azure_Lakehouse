@@ -1,0 +1,46 @@
+{
+  "classification": "synthetic_training_data_only",
+  "simulation": true,
+  "zones": {
+    "landing": "data/landing",
+    "bronze": "data/bronze",
+    "silver": "data/silver",
+    "gold": "data/gold",
+    "reporting": "outputs/jyothsna/reporting",
+    "quarantine": "data/quarantine/jyothsna_ingestion"
+  },
+  "roles": {
+    "ingestion": [
+      "landing",
+      "bronze",
+      "quarantine"
+    ],
+    "transformation": [
+      "bronze",
+      "silver",
+      "gold"
+    ],
+    "analytics": [
+      "reporting"
+    ]
+  },
+  "restricted_patient_columns": [
+    "full_name",
+    "date_of_birth"
+  ],
+  "patient_reporting_allowlist": [
+    "patient_id",
+    "city",
+    "registration_date",
+    "source_system",
+    "updated_at"
+  ],
+  "retention_design_days": {
+    "landing_raw": 90,
+    "bronze": 90,
+    "quarantine": 30,
+    "silver_gold": 365,
+    "audit": 365
+  },
+  "note": "Demonstration-only role gate; ordinary filesystem access bypasses it. Real access must be enforced using Entra identities, RBAC/ACL and Unity Catalog."
+}

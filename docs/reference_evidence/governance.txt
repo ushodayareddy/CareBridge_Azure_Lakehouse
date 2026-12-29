@@ -1,0 +1,5 @@
+PASS analytics-safe baseline projection: 5,000 rows; full_name and date_of_birth excluded
+PASS DENIED: analytics cannot access landing
+PASS DENIED: analytics cannot access bronze
+PASS analytics allowed reporting view with columns: patient_id, city, registration_date, source_system, updated_at
+PASS simulated governance checks; OS/real Azure permissions are not configured

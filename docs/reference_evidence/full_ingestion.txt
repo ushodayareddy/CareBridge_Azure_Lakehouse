@@ -1,0 +1,8 @@
+{"source": "patients", "status": "PASS", "batch_id": "jyothsna-1383fe0811c34d8289cf48cd9cf4762f", "rows_read": 5000, "rows_written": 5000, "late_or_tied_rows": 0, "watermark_before": null, "watermark": "2026-12-14T17:52:00.000000+00:00"}
+{"source": "appointments", "status": "PASS", "batch_id": "jyothsna-c04ef7098e074ef7bbd61c5cb757119f", "rows_read": 16000, "rows_written": 16000, "late_or_tied_rows": 0, "watermark_before": null, "watermark": "2026-12-28T10:00:00.000000+00:00"}
+{"source": "visits", "status": "PASS", "batch_id": "jyothsna-0256e6cdfb594832adc9285fbaf09fe0", "rows_read": 12000, "rows_written": 12000, "late_or_tied_rows": 0, "watermark_before": null, "watermark": "2026-12-18T18:19:00.000000+00:00"}
+{"source": "billing", "status": "PASS", "batch_id": "jyothsna-8d3a159469c04b65805e41c972165678", "rows_read": 10000, "rows_written": 10000, "late_or_tied_rows": 0, "watermark_before": null, "watermark": "2026-12-18T18:49:00.000000+00:00"}
+{"source": "payments", "status": "PASS", "batch_id": "jyothsna-7e3ad0101f754073bd181153a20d65a5", "rows_read": 9500, "rows_written": 9500, "late_or_tied_rows": 0, "watermark_before": null, "watermark": "2026-12-18T19:29:00.000000+00:00"}
+{"source": "clinics", "status": "PASS", "batch_id": "jyothsna-7ed84f4dec43470a88d8c74befa31fce", "rows_read": 20, "rows_written": 20, "late_or_tied_rows": 0, "watermark_before": null, "watermark": null}
+{"source": "cdc_changes", "status": "PASS", "batch_id": "jyothsna-720a79ad1ff94864a5301cba6545422d", "rows_read": 11, "rows_written": 11, "late_or_tied_rows": 0, "watermark_before": null, "watermark": "1008"}
+RUN 50f4dce32c9148d48837bd88dc6a69d4 rows_written 52531 status PASS

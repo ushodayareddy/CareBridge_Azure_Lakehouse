@@ -1,0 +1,6 @@
+{
+  "appointments": ["CANCELLED", "COMPLETED", "NO_SHOW", "SCHEDULED"],
+  "visits": ["COMPLETED"],
+  "billing": ["ISSUED"],
+  "payments": ["FAILED", "PENDING", "SUCCESS"]
+}

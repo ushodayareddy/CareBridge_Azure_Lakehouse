@@ -1,0 +1,39 @@
+digraph CareBridge {
+  graph [rankdir=TB, bgcolor="#f8fafc", pad=.35, nodesep=.30, ranksep=.48, labelloc=t, fontname="DejaVu Sans", fontsize=20, label="CareBridge | Azure lakehouse architecture\nLocal implementation mapped to Azure services"];
+  node [shape=box, style="rounded,filled", fillcolor=white, color="#94a3b8", fontname="DejaVu Sans", fontsize=12, margin=".20,.12"];
+  edge [color="#64748b", arrowsize=.8, fontname="DejaVu Sans", fontsize=10];
+  subgraph cluster_src {label="Synthetic source systems";color="#cbd5e1";style=rounded;
+    src [label="Six CSV extracts\n52,520 baseline records\nCDC JSON • 11 envelopes", fillcolor="#e0f2fe"]; }
+  subgraph cluster_jyo {label="Missions A & B • Local ingestion";labeljust=l;fontsize=17;color="#0284c7";style="rounded,dashed";
+    landing [label="ADLS Gen2 landing\ndata/landing\nimmutable source files + SHA-256",fillcolor="#dbeafe"];
+    adf [label="ADF metadata-driven ingestion\nPython reusable adapter\nparameters • retries • logs",fillcolor="#dbeafe"];
+    bronze [label="ADLS Gen2 Bronze\nsource / ingest_date / batch_id\nselected CSV/JSON records",fillcolor="#dbeafe"];
+    raw [label="Restricted raw archive\noriginal bytes + checksum",fillcolor="#e0f2fe"];
+    ledger [label="SQLite transaction ledger\nwatermarks, fingerprints\ncommitted batch manifest",fillcolor="#e0f2fe"];
+    quarantine [label="Restricted quarantine\nschema drift + reason",fillcolor="#fee2e2"];
+    {rank=same; raw; ledger; bronze; quarantine;}
+    landing -> adf -> bronze;
+    adf -> raw [label="preserve"];
+    adf -> ledger [label="commit after write"];
+    adf -> quarantine [label="invalid schema"];
+  }
+  subgraph cluster_teams {label="Team integration • downstream missions";labelloc=b;labeljust=l;fontsize=17;color="#94a3b8";style="rounded,dashed";
+    silver [label="Databricks / PySpark + Delta\nSilver: standardize • deduplicate\nCDC MERGE • SCD Type 2",fillcolor="#f1f5f9"];
+    quality [label="Quality gates & reconciliation\ncritical failures block Gold",fillcolor="#fef3c7"];
+    gold [label="Gold: curated KPIs\nno restricted patient fields",fillcolor="#dcfce7"];
+    serve [label="Azure SQL / MySQL equivalent\ntrusted analytics & dashboard",fillcolor="#dcfce7"];
+    {rank=same; silver; quality; gold; serve;}
+    silver -> quality -> gold -> serve;
+  }
+  subgraph cluster_g {label="Mission G • governance design and simulation";labeljust=l;fontsize=17;color="#7c3aed";style="rounded,dashed";
+    roles [label="Entra managed identities\nRBAC + ADLS ACL / Unity Catalog\nKey Vault (design only)",fillcolor="#ede9fe"];
+    audit [label="Azure Monitor / ADF Monitor\nlocal JSONL audit, run ID, counts",fillcolor="#ede9fe"];
+    report [label="Safe patient reporting projection\nfull_name + date_of_birth excluded\nanalytics raw access denied",fillcolor="#ede9fe"];
+    {rank=same; roles; audit; report;}
+    roles -> audit -> report [style=invis];
+  }
+  src -> landing; bronze -> silver [label="committed batches only"]; ledger -> silver [style=dashed,label="lineage"];
+  serve -> roles [style=invis];
+  quality -> audit [style=invis];
+  gold -> report [style=invis];
+}
