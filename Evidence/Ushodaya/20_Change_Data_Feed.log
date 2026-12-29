@@ -1,0 +1,114 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/knikhil/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/knikhil/.ivy2.5.2/jars
+io.delta#delta-spark_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-f903e54f-b4a6-41f8-bf6e-f1ee37c628d9;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.13;4.0.0 in central
+	found io.delta#delta-storage;4.0.0 in central
+	found org.antlr#antlr4-runtime;4.13.1 in central
+:: resolution report :: resolve 98ms :: artifacts dl 3ms
+	:: modules in use:
+	io.delta#delta-spark_2.13;4.0.0 from central in [default]
+	io.delta#delta-storage;4.0.0 from central in [default]
+	org.antlr#antlr4-runtime;4.13.1 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-f903e54f-b4a6-41f8-bf6e-f1ee37c628d9
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/3ms)
+26/12/29 14:18:41 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[Stage 0:>                                                          (0 + 2) / 2]                                                                                [Stage 3:===========================>                             (24 + 2) / 50][Stage 3:=============================================>           (40 + 2) / 50]                                                                                ======================================================================
+CAREBRIDGE DELTA CHANGE DATA FEED
+======================================================================
+
+STEP 1 - INITIAL DELTA TABLE
++----------+--------+
+|patient_id|city    |
++----------+--------+
+|P001      |Tirupati|
+|P002      |Chennai |
+|P003      |Mumbai  |
++----------+--------+
+
+Change Data Feed enabled: true
+
+STEP 2 - INSERT NEW PATIENT
+Inserted P004 - Hyderabad
+
+STEP 3 - UPDATE EXISTING PATIENT
+Updated P001 - Tirupati to Bangalore
+
+STEP 4 - DELETE PATIENT
+Deleted P002 from demonstration table
+
+STEP 5 - CHANGE DATA FEED OUTPUT
++----------+---------+----------------+---------------+-----------------------+
+|patient_id|city     |_change_type    |_commit_version|_commit_timestamp      |
++----------+---------+----------------+---------------+-----------------------+
+|P004      |Hyderabad|insert          |1              |2026-12-29 08:48:50.288|
+|P001      |Bangalore|update_postimage|2              |2026-12-29 08:48:51.979|
+|P001      |Tirupati |update_preimage |2              |2026-12-29 08:48:51.979|
+|P002      |Chennai  |delete          |3              |2026-12-29 08:48:53.277|
++----------+---------+----------------+---------------+-----------------------+
+
+
+STEP 6 - CHANGE TYPE SUMMARY
++----------------+-----+
+|_change_type    |count|
++----------------+-----+
+|delete          |1    |
+|insert          |1    |
+|update_postimage|1    |
+|update_preimage |1    |
++----------------+-----+
+
+
+STEP 7 - FINAL CURRENT TABLE
++----------+---------+
+|patient_id|city     |
++----------+---------+
+|P001      |Bangalore|
+|P003      |Mumbai   |
+|P004      |Hyderabad|
++----------+---------+
+
+
+STEP 8 - DELTA VERSION HISTORY
++-------+---------+-----------------------+
+|version|operation|timestamp              |
++-------+---------+-----------------------+
+|3      |DELETE   |2026-12-29 08:48:53.277|
+|2      |UPDATE   |2026-12-29 08:48:51.979|
+|1      |WRITE    |2026-12-29 08:48:50.288|
+|0      |WRITE    |2026-12-29 08:48:47.39 |
++-------+---------+-----------------------+
+
+
+======================================================================
+CHANGE DATA FEED VALIDATION RESULTS
+======================================================================
+Change Data Feed enabled                        PASS
+Insert captured                                 PASS
+Update preimage captured                        PASS
+Update postimage captured                       PASS
+Delete captured                                 PASS
+Total change rows                               PASS
+Original city captured                          PASS
+Updated city captured                           PASS
+Deleted patient verified                        PASS
+Inserted patient verified                       PASS
+Final table record count                        PASS
+Delta version history                           PASS
+======================================================================
+ALL 12 CDF CHECKS PASSED
+DELTA CHANGE DATA FEED SUCCESSFUL
+======================================================================
