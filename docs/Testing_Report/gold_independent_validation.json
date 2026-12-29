@@ -1,0 +1,239 @@
+{
+  "status": "PASS",
+  "run_id": "ce3d782ff6b2",
+  "batch_id": "CAREBRIDGE_BATCH_001",
+  "silver_validation": "PASS",
+  "tables": [
+    {
+      "table": "daily_appointments",
+      "rows": 5819,
+      "expected_rows": 5819,
+      "duplicates": 0,
+      "missing": 0,
+      "unexpected": 0,
+      "changed": 0,
+      "issues": [],
+      "issue_count": 0,
+      "status": "PASS"
+    },
+    {
+      "table": "appointment_performance",
+      "rows": 20,
+      "expected_rows": 20,
+      "duplicates": 0,
+      "missing": 0,
+      "unexpected": 0,
+      "changed": 0,
+      "issues": [],
+      "issue_count": 0,
+      "status": "PASS"
+    },
+    {
+      "table": "monthly_revenue",
+      "rows": 60,
+      "expected_rows": 60,
+      "duplicates": 0,
+      "missing": 0,
+      "unexpected": 0,
+      "changed": 0,
+      "issues": [],
+      "issue_count": 0,
+      "status": "PASS"
+    },
+    {
+      "table": "billing_reconciliation",
+      "rows": 10000,
+      "expected_rows": 10000,
+      "duplicates": 0,
+      "missing": 0,
+      "unexpected": 0,
+      "changed": 0,
+      "issues": [],
+      "issue_count": 0,
+      "status": "PASS"
+    },
+    {
+      "table": "patient_visit_frequency",
+      "rows": 5001,
+      "expected_rows": 5001,
+      "duplicates": 0,
+      "missing": 0,
+      "unexpected": 0,
+      "changed": 0,
+      "issues": [],
+      "issue_count": 0,
+      "status": "PASS"
+    },
+    {
+      "table": "clinic_scorecard",
+      "rows": 20,
+      "expected_rows": 20,
+      "duplicates": 0,
+      "missing": 0,
+      "unexpected": 0,
+      "changed": 0,
+      "issues": [],
+      "issue_count": 0,
+      "status": "PASS"
+    },
+    {
+      "table": "patient_history",
+      "rows": 5006,
+      "expected_rows": 5006,
+      "duplicates": 0,
+      "missing": 0,
+      "unexpected": 0,
+      "changed": 0,
+      "issues": [],
+      "issue_count": 0,
+      "status": "PASS"
+    }
+  ],
+  "checks": [
+    {
+      "check": "Daily appointment reconciliation",
+      "actual": "16000",
+      "expected": 16000,
+      "upstream_pass": true,
+      "status": "PASS"
+    },
+    {
+      "check": "Completed appointments",
+      "actual": "12000",
+      "expected": 12000,
+      "upstream_pass": true,
+      "status": "PASS"
+    },
+    {
+      "check": "Cancelled appointments",
+      "actual": "1800",
+      "expected": 1800,
+      "upstream_pass": true,
+      "status": "PASS"
+    },
+    {
+      "check": "No-show appointments",
+      "actual": "1200",
+      "expected": 1200,
+      "upstream_pass": true,
+      "status": "PASS"
+    },
+    {
+      "check": "Clinic scorecard count",
+      "actual": 20,
+      "expected": 20,
+      "upstream_pass": true,
+      "status": "PASS"
+    },
+    {
+      "check": "Visit reconciliation",
+      "actual": "12000",
+      "expected": 12000,
+      "upstream_pass": true,
+      "status": "PASS"
+    },
+    {
+      "check": "Billing count",
+      "actual": 10000,
+      "expected": 10000,
+      "upstream_pass": true,
+      "status": "PASS"
+    },
+    {
+      "check": "Unique bills",
+      "actual": 10000,
+      "expected": 10000,
+      "upstream_pass": true,
+      "status": "PASS"
+    },
+    {
+      "check": "Active patient count",
+      "actual": 5001,
+      "expected": 5001,
+      "upstream_pass": true,
+      "status": "PASS"
+    },
+    {
+      "check": "Patient history count",
+      "actual": 5006,
+      "expected": 5006,
+      "upstream_pass": true,
+      "status": "PASS"
+    },
+    {
+      "check": "Corrected revenue",
+      "actual": "71123382.00",
+      "expected": "71123382.00",
+      "upstream_pass": true,
+      "status": "PASS"
+    },
+    {
+      "check": "Successful collections",
+      "actual": "63029526.73",
+      "expected": "63029526.73",
+      "upstream_pass": true,
+      "status": "PASS"
+    },
+    {
+      "check": "Net balance",
+      "actual": "8093855.27",
+      "expected": "8093855.27",
+      "upstream_pass": true,
+      "status": "PASS"
+    },
+    {
+      "check": "Financial equation",
+      "actual": "8093855.27",
+      "expected": "8093855.27",
+      "upstream_pass": true,
+      "status": "PASS"
+    },
+    {
+      "check": "Payment categories",
+      "actual": {
+        "FULLY_PAID": 8499,
+        "PARTIALLY_PAID": 300,
+        "OVERPAID": 201,
+        "UNPAID": 1000
+      },
+      "expected": {
+        "FULLY_PAID": 8499,
+        "PARTIALLY_PAID": 300,
+        "OVERPAID": 201,
+        "UNPAID": 1000
+      },
+      "upstream_pass": true,
+      "status": "PASS"
+    },
+    {
+      "check": "Scorecard revenue reconciliation",
+      "actual": "71123382.00",
+      "expected": "71123382.00",
+      "upstream_pass": true,
+      "status": "PASS"
+    },
+    {
+      "check": "Null appointment dates",
+      "actual": 0,
+      "expected": 0,
+      "upstream_pass": true,
+      "status": "PASS"
+    },
+    {
+      "check": "Null billing months",
+      "actual": 0,
+      "expected": 0,
+      "upstream_pass": true,
+      "status": "PASS"
+    }
+  ],
+  "payment_category_counts": {
+    "FULLY_PAID": 8499,
+    "PARTIALLY_PAID": 300,
+    "OVERPAID": 201,
+    "UNPAID": 1000
+  },
+  "invalid_payment_classifications": 0,
+  "history_interval_issues": [],
+  "comparison": "All Gold rows independently reconstructed from post-CDC Silver; half-open history intervals."
+}

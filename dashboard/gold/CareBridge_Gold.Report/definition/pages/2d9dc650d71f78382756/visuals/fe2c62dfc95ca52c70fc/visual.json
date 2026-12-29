@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "fe2c62dfc95ca52c70fc",
+  "position": {
+    "x": 800,
+    "y": 282,
+    "width": 456,
+    "height": 204,
+    "z": 1000,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimClinic"
+                    }
+                  },
+                  "Property": "clinic_name"
+                }
+              },
+              "queryRef": "DimClinic.clinic_name",
+              "nativeQueryRef": "clinic_name"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_clinic_scorecard"
+                    }
+                  },
+                  "Property": "Total appointments"
+                }
+              },
+              "queryRef": "gold_clinic_scorecard.Total appointments",
+              "nativeQueryRef": "Total appointments"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Appointments by clinic'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

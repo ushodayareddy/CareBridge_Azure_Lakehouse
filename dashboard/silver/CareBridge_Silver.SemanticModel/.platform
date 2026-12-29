@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "CareBridge Silver"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "26666cf4-3d12-5c3f-be81-483db46ab72f"
+  }
+}

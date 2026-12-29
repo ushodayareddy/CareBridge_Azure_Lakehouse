@@ -47,9 +47,37 @@ bill. Historical rows for deleted patients also required separate treatment
 from the current patient snapshot. These checks reinforced the importance of
 explicit interval boundaries and independently aggregated fact tables.
 
-## Remaining integration
+## Final Gold integration
 
-Final Gold reconciliation is pending until Ushodaya supplies the published
-Gold outputs. The Silver-based dashboard is being prepared separately and is
-not included in the completed implementation PR. Its Power BI Desktop
-verification and screenshots remain pending.
+- Replayed the six source datasets and CDC events in memory and compared
+  reporting-safe fields with the post-CDC Silver exports. All six matched.
+- Independently reconstructed all seven Gold tables from Silver at their
+  published grain. All rows matched and all 18 reported checks passed.
+- Loaded separate `gold_` tables into MySQL, preserving the Silver tables.
+  A second import verified the same rows without inserting duplicates.
+- Executed all seven Gold queries. The billing results contained 8,499 fully
+  paid, 300 partially paid, 201 overpaid and 1,000 unpaid bills. Six changed
+  history boundaries passed the half-open interval lookup checks.
+- Reconciled net revenue of INR 71,123,382.00, collections of INR 63,029,526.73
+  and net balance of INR 8,093,855.27. The reported and calculated figures agree.
+- Prepared a separate four-page Gold Power BI project using the verified
+  reporting data. The Silver project remains a backup. Desktop verification
+  and PBIX export require a successful model refresh.
+
+## Evidence and reproduction
+
+See `docs/Testing_Report/GOLD_INTEGRATION.md` and the accompanying JSON
+reports for the comparison method, execution commands and results. The Gold
+SQL files are in `sql/mission_f/queries/gold/`. The demonstration script is in
+`Demo/Shreya_Day08_Demo_Script.md`.
+
+## Challenges and learning
+
+Gold uses aggregated appointment and revenue grains, while Silver retains the
+underlying records. I compared complete reconstructed rows instead of treating
+the row counts as directly comparable. The historical dimension also retains
+closed versions for deleted patients. Separating current patient frequency
+from history prevented incorrect current-row assumptions. A first Power BI
+refresh ran out of memory, so the Gold project was changed to read separate
+CSV snapshots of the verified data. Desktop refresh and export remain subject
+to available memory and the local GoldFolder parameter.

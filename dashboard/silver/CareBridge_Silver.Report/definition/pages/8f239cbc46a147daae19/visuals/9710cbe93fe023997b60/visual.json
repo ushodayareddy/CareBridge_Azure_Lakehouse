@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "9710cbe93fe023997b60",
+  "position": {
+    "x": 24,
+    "y": 164,
+    "width": 1232,
+    "height": 106,
+    "z": 1000,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activity"
+                    }
+                  },
+                  "Property": "Total appointments"
+                }
+              },
+              "queryRef": "Activity.Total appointments",
+              "nativeQueryRef": "Total appointments"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activity"
+                    }
+                  },
+                  "Property": "Completed appointments"
+                }
+              },
+              "queryRef": "Activity.Completed appointments",
+              "nativeQueryRef": "Completed appointments"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activity"
+                    }
+                  },
+                  "Property": "Cancelled appointments"
+                }
+              },
+              "queryRef": "Activity.Cancelled appointments",
+              "nativeQueryRef": "Cancelled appointments"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activity"
+                    }
+                  },
+                  "Property": "No-show appointments"
+                }
+              },
+              "queryRef": "Activity.No-show appointments",
+              "nativeQueryRef": "No-show appointments"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activity"
+                    }
+                  },
+                  "Property": "Completion rate"
+                }
+              },
+              "queryRef": "Activity.Completion rate",
+              "nativeQueryRef": "Completion rate"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

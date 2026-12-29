@@ -1,0 +1,91 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "eb17d31bf8e9e848b09e",
+  "position": {
+    "x": 24,
+    "y": 282,
+    "width": 760,
+    "height": 410,
+    "z": 1000,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_monthly_revenue"
+                    }
+                  },
+                  "Property": "bill_month"
+                }
+              },
+              "queryRef": "gold_monthly_revenue.bill_month",
+              "nativeQueryRef": "bill_month"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_clinic_scorecard"
+                    }
+                  },
+                  "Property": "Net revenue"
+                }
+              },
+              "queryRef": "gold_clinic_scorecard.Net revenue",
+              "nativeQueryRef": "Net revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_clinic_scorecard"
+                    }
+                  },
+                  "Property": "Successful collections"
+                }
+              },
+              "queryRef": "gold_clinic_scorecard.Successful collections",
+              "nativeQueryRef": "Successful collections"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Revenue by bill month'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -195,6 +195,31 @@ interrupted execution and billing corrections.
 Ushodaya's component and integration demonstrations
 recorded 165 successful checks.
 
+## Interactive Analytics Dashboard
+
+The [CareBridge Gold Streamlit dashboard](dashboard/STREAMLIT_GOLD.md) provides four interactive reporting pages using the verified Gold snapshot. Setup and test instructions are in the linked guide.
+
+### Dashboard Pages
+
+- Clinic Performance
+- Revenue and Payments
+- Data Quality and Reconciliation
+- Clinic Operational Scorecard
+
+### Launch Dashboard
+
+    python -m pip install -r dashboard/requirements-streamlit.txt
+    python -m streamlit run dashboard/streamlit_app.py
+
+### Dashboard Validation
+
+| Validation | Result |
+|---|---|
+| Dashboard pages | 4 |
+| Automated dashboard tests | 6/6 PASS |
+| Gold validation checks | 18/18 PASS |
+| Gold run ID | ce3d782ff6b2 |
+
 ## Project Resources
 
 - [Architecture Diagram](docs/Jyothsna_CareBridge_Architecture.png)

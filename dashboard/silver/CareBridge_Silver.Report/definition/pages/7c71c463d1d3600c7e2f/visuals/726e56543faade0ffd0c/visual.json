@@ -1,0 +1,115 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "726e56543faade0ffd0c",
+  "position": {
+    "x": 730,
+    "y": 282,
+    "width": 526,
+    "height": 260,
+    "z": 1000,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activity"
+                    }
+                  },
+                  "Property": "dataset_name"
+                }
+              },
+              "queryRef": "Activity.dataset_name",
+              "nativeQueryRef": "dataset_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activity"
+                    }
+                  },
+                  "Property": "validation_status"
+                }
+              },
+              "queryRef": "Activity.validation_status",
+              "nativeQueryRef": "validation_status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activity"
+                    }
+                  },
+                  "Property": "gold_reconciliation"
+                }
+              },
+              "queryRef": "Activity.gold_reconciliation",
+              "nativeQueryRef": "gold_reconciliation"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activity"
+                    }
+                  },
+                  "Property": "Processed records"
+                }
+              },
+              "queryRef": "Activity.Processed records",
+              "nativeQueryRef": "Processed records"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Activity"
+                    }
+                  },
+                  "Property": "Rejected records"
+                }
+              },
+              "queryRef": "Activity.Rejected records",
+              "nativeQueryRef": "Rejected records"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Silver validation · Gold pending'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
