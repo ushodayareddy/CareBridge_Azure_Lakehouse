@@ -1,10 +1,10 @@
 {
     "batch_id": "CAREBRIDGE_BATCH_001",
-    "run_id": "bdc3f75737c5",
+    "run_id": "ce3d782ff6b2",
     "quality_gate": "PASS",
     "publication_status": "PUBLISHED",
-    "delta_path": "data/gold/bdc3f75737c5",
-    "csv_path": "outputs/gold_csv/bdc3f75737c5",
+    "delta_path": "data/gold/ce3d782ff6b2",
+    "csv_path": "outputs/gold_csv/ce3d782ff6b2",
     "tables": {
         "daily_appointments": 5819,
         "appointment_performance": 20,

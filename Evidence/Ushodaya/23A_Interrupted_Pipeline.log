@@ -1,0 +1,90 @@
+===========================================================================
+CAREBRIDGE HEALTHCARE AZURE LAKEHOUSE
+INTEGRATED END-TO-END PIPELINE
+===========================================================================
+Pipeline Run ID : 20261229_145504_6a76a1
+Execution mode  : Local Azure Equivalent
+Start time      : 2026-12-29T09:25:04.940524+00:00
+Required pipeline modules: AVAILABLE
+
+===========================================================================
+STAGE 01 - SOURCE DATASET VERIFICATION
+===========================================================================
+Executing: /Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/bin/python data_generation/verify_carebridge.py
+
+Stage status : PASS
+Duration     : 0.24 seconds
+Evidence     : outputs/pipeline_runs/20261229_145504_6a76a1/stage_01.log
+
+===========================================================================
+STAGE 02 - METADATA DRIVEN FULL INGESTION
+===========================================================================
+Executing: /Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/bin/python ingestion/carebridge_ingestion.py full
+
+Stage status : PASS
+Duration     : 0.9 seconds
+Evidence     : outputs/pipeline_runs/20261229_145504_6a76a1/stage_02.log
+
+===========================================================================
+STAGE 03 - INGESTION INTEGRITY VERIFICATION
+===========================================================================
+Executing: /Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/bin/python ingestion/carebridge_ingestion.py verify
+
+Stage status : PASS
+Duration     : 0.05 seconds
+Evidence     : outputs/pipeline_runs/20261229_145504_6a76a1/stage_03.log
+
+===========================================================================
+STAGE 04 - INCREMENTAL INGESTION
+===========================================================================
+Executing: /Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/bin/python ingestion/carebridge_ingestion.py incremental
+
+Stage status : PASS
+Duration     : 0.05 seconds
+Evidence     : outputs/pipeline_runs/20261229_145504_6a76a1/stage_04.log
+
+===========================================================================
+STAGE 05 - BRONZE DELTA PROCESSING
+===========================================================================
+Executing: /Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/bin/python -m processing.bronze_layer
+Reconciliation: PASS
+Reconciliation: PASS
+Reconciliation: PASS
+Reconciliation: PASS
+Reconciliation: PASS
+Reconciliation: PASS
+Reconciliation: PASS
+Total datasets      : 7
+BRONZE INGESTION SUCCESSFUL
+
+Stage status : PASS
+Duration     : 20.33 seconds
+Evidence     : outputs/pipeline_runs/20261229_145504_6a76a1/stage_05.log
+
+===========================================================================
+STAGE 06 - SILVER TRANSFORMATION
+===========================================================================
+Executing: /Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/bin/python -m processing.silver_layer
+Reconciliation       : PASS
+Silver Delta storage : SUCCESS
+Reconciliation       : PASS
+Silver Delta storage : SUCCESS
+Reconciliation       : PASS
+Silver Delta storage : SUCCESS
+Reconciliation       : PASS
+Silver Delta storage : SUCCESS
+Reconciliation       : PASS
+Silver Delta storage : SUCCESS
+Reconciliation       : PASS
+Silver Delta storage : SUCCESS
+Reconciliation       : PASS
+SILVER PROCESSING COMPLETED
+
+Stage status : PASS
+Duration     : 39.05 seconds
+Evidence     : outputs/pipeline_runs/20261229_145504_6a76a1/stage_06.log
+
+===========================================================================
+STAGE 07 - CDC AND SCD TYPE 2 INTEGRATION
+===========================================================================
+Executing: /Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/bin/python -m processing.actual_cdc_integration

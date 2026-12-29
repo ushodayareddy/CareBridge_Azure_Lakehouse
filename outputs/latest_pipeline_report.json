@@ -1,0 +1,150 @@
+{
+    "pipeline_run_id": "20261229_145744_cce59d",
+    "status": "SUCCESS",
+    "execution_mode": "LOCAL_AZURE_EQUIVALENT",
+    "duration_seconds": 121.1,
+    "stages": [
+        {
+            "stage": 1,
+            "name": "SOURCE DATASET VERIFICATION",
+            "status": "PASS",
+            "started_at": "2026-12-29T09:27:44.505584+00:00",
+            "ended_at": "2026-12-29T09:27:44.739965+00:00",
+            "duration_seconds": 0.23,
+            "return_code": 0,
+            "log": "outputs/pipeline_runs/20261229_145744_cce59d/stage_01.log"
+        },
+        {
+            "stage": 2,
+            "name": "METADATA DRIVEN FULL INGESTION",
+            "status": "PASS",
+            "started_at": "2026-12-29T09:27:44.740128+00:00",
+            "ended_at": "2026-12-29T09:27:44.813923+00:00",
+            "duration_seconds": 0.07,
+            "return_code": 0,
+            "log": "outputs/pipeline_runs/20261229_145744_cce59d/stage_02.log"
+        },
+        {
+            "stage": 3,
+            "name": "INGESTION INTEGRITY VERIFICATION",
+            "status": "PASS",
+            "started_at": "2026-12-29T09:27:44.814052+00:00",
+            "ended_at": "2026-12-29T09:27:44.864567+00:00",
+            "duration_seconds": 0.05,
+            "return_code": 0,
+            "log": "outputs/pipeline_runs/20261229_145744_cce59d/stage_03.log"
+        },
+        {
+            "stage": 4,
+            "name": "INCREMENTAL INGESTION",
+            "status": "PASS",
+            "started_at": "2026-12-29T09:27:44.864686+00:00",
+            "ended_at": "2026-12-29T09:27:44.919025+00:00",
+            "duration_seconds": 0.05,
+            "return_code": 0,
+            "log": "outputs/pipeline_runs/20261229_145744_cce59d/stage_04.log"
+        },
+        {
+            "stage": 5,
+            "name": "BRONZE DELTA PROCESSING",
+            "status": "PASS",
+            "started_at": "2026-12-29T09:27:44.919131+00:00",
+            "ended_at": "2026-12-29T09:28:04.963717+00:00",
+            "duration_seconds": 20.04,
+            "return_code": 0,
+            "log": "outputs/pipeline_runs/20261229_145744_cce59d/stage_05.log"
+        },
+        {
+            "stage": 6,
+            "name": "SILVER TRANSFORMATION",
+            "status": "PASS",
+            "started_at": "2026-12-29T09:28:04.964114+00:00",
+            "ended_at": "2026-12-29T09:28:40.215493+00:00",
+            "duration_seconds": 35.25,
+            "return_code": 0,
+            "log": "outputs/pipeline_runs/20261229_145744_cce59d/stage_06.log"
+        },
+        {
+            "stage": 7,
+            "name": "CDC AND SCD TYPE 2 INTEGRATION",
+            "status": "PASS",
+            "started_at": "2026-12-29T09:28:40.215779+00:00",
+            "ended_at": "2026-12-29T09:29:07.914072+00:00",
+            "duration_seconds": 27.7,
+            "return_code": 0,
+            "log": "outputs/pipeline_runs/20261229_145744_cce59d/stage_07.log"
+        },
+        {
+            "stage": 8,
+            "name": "POST CDC SILVER EXPORT",
+            "status": "PASS",
+            "started_at": "2026-12-29T09:29:07.914362+00:00",
+            "ended_at": "2026-12-29T09:29:23.515792+00:00",
+            "duration_seconds": 15.6,
+            "return_code": 0,
+            "log": "outputs/pipeline_runs/20261229_145744_cce59d/stage_08.log"
+        },
+        {
+            "stage": 9,
+            "name": "INDEPENDENT QUALITY VALIDATION",
+            "status": "PASS",
+            "started_at": "2026-12-29T09:29:23.516090+00:00",
+            "ended_at": "2026-12-29T09:29:23.897264+00:00",
+            "duration_seconds": 0.38,
+            "return_code": 0,
+            "log": "outputs/pipeline_runs/20261229_145744_cce59d/stage_09.log"
+        },
+        {
+            "stage": 10,
+            "name": "GOLD ANALYTICS PUBLICATION",
+            "status": "PASS",
+            "started_at": "2026-12-29T09:29:23.897569+00:00",
+            "ended_at": "2026-12-29T09:29:45.602010+00:00",
+            "duration_seconds": 21.7,
+            "return_code": 0,
+            "log": "outputs/pipeline_runs/20261229_145744_cce59d/stage_10.log"
+        }
+    ],
+    "gold": {
+        "batch_id": "CAREBRIDGE_BATCH_001",
+        "run_id": "ce3d782ff6b2",
+        "quality_gate": "PASS",
+        "publication_status": "PUBLISHED",
+        "delta_path": "data/gold/ce3d782ff6b2",
+        "csv_path": "outputs/gold_csv/ce3d782ff6b2",
+        "tables": {
+            "daily_appointments": 5819,
+            "appointment_performance": 20,
+            "monthly_revenue": 60,
+            "billing_reconciliation": 10000,
+            "patient_visit_frequency": 5001,
+            "clinic_scorecard": 20,
+            "patient_history": 5006
+        },
+        "net_revenue": "71123382.00",
+        "collections": "63029526.73",
+        "net_balance": "8093855.27",
+        "checks": {
+            "Daily appointment reconciliation": true,
+            "Completed appointments": true,
+            "Cancelled appointments": true,
+            "No-show appointments": true,
+            "Clinic scorecard count": true,
+            "Visit reconciliation": true,
+            "Billing count": true,
+            "Unique bills": true,
+            "Active patient count": true,
+            "Patient history count": true,
+            "Corrected revenue": true,
+            "Successful collections": true,
+            "Net balance": true,
+            "Financial equation": true,
+            "Payment categories": true,
+            "Scorecard revenue reconciliation": true,
+            "Null appointment dates": true,
+            "Null billing months": true
+        }
+    },
+    "error": null,
+    "finished_at": "2026-12-29T09:29:45.603096+00:00"
+}
