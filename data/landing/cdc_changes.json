@@ -1,0 +1,172 @@
+[
+  {
+    "entity": "patients",
+    "business_key": "P00001",
+    "operation": "UPDATE",
+    "source_sequence": 1001,
+    "event_timestamp": "2026-12-28T12:01:00Z",
+    "payload": {
+      "patient_id": "P00001",
+      "full_name": "Synthetic Patient 00001",
+      "date_of_birth": "1970-03-30",
+      "city": "Mumbai",
+      "registration_date": "2025-01-02",
+      "source_system": "DAILY_CSV",
+      "updated_at": "2026-12-28T12:01:00Z"
+    }
+  },
+  {
+    "entity": "patients",
+    "business_key": "P00001",
+    "operation": "UPDATE",
+    "source_sequence": 1001,
+    "event_timestamp": "2026-12-28T12:01:00Z",
+    "payload": {
+      "patient_id": "P00001",
+      "full_name": "Synthetic Patient 00001",
+      "date_of_birth": "1970-03-30",
+      "city": "Mumbai",
+      "registration_date": "2025-01-02",
+      "source_system": "DAILY_CSV",
+      "updated_at": "2026-12-28T12:01:00Z"
+    }
+  },
+  {
+    "entity": "patients",
+    "business_key": "P00001",
+    "operation": "UPDATE",
+    "source_sequence": 1000,
+    "event_timestamp": "2026-12-28T12:00:00Z",
+    "payload": {
+      "patient_id": "P00001",
+      "full_name": "Synthetic Patient 00001",
+      "date_of_birth": "1970-03-30",
+      "city": "Chennai",
+      "registration_date": "2025-01-02",
+      "source_system": "DAILY_CSV",
+      "updated_at": "2026-12-28T12:00:00Z"
+    }
+  },
+  {
+    "entity": "patients",
+    "business_key": "P00001",
+    "operation": "UPDATE",
+    "source_sequence": 1002,
+    "event_timestamp": "2026-12-28T12:02:00Z",
+    "payload": {
+      "patient_id": "P00001",
+      "full_name": "Synthetic Patient 00001",
+      "date_of_birth": "1970-03-30",
+      "city": "Pune",
+      "registration_date": "2025-01-02",
+      "source_system": "DAILY_CSV",
+      "updated_at": "2026-12-28T12:02:00Z"
+    }
+  },
+  {
+    "entity": "patients",
+    "business_key": "P05001",
+    "operation": "INSERT",
+    "source_sequence": 1003,
+    "event_timestamp": "2026-12-28T12:03:00Z",
+    "payload": {
+      "patient_id": "P05001",
+      "full_name": "Synthetic Patient 05001",
+      "date_of_birth": "1990-01-01",
+      "city": "Hyderabad",
+      "registration_date": "2026-12-28",
+      "source_system": "CLINIC_SQL",
+      "updated_at": "2026-12-28T12:03:00Z"
+    }
+  },
+  {
+    "entity": "patients",
+    "business_key": "P05001",
+    "operation": "UPDATE",
+    "source_sequence": 1004,
+    "event_timestamp": "2026-12-28T12:04:00Z",
+    "payload": {
+      "patient_id": "P05001",
+      "full_name": "Synthetic Patient 05001",
+      "date_of_birth": "1990-01-01",
+      "city": "Delhi",
+      "registration_date": "2026-12-28",
+      "source_system": "CLINIC_SQL",
+      "updated_at": "2026-12-28T12:04:00Z"
+    }
+  },
+  {
+    "entity": "patients",
+    "business_key": "P05001",
+    "operation": "DELETE",
+    "source_sequence": 1005,
+    "event_timestamp": "2026-12-28T12:05:00Z",
+    "payload": {
+      "patient_id": "P05001"
+    }
+  },
+  {
+    "entity": "patients",
+    "business_key": "P05002",
+    "operation": "INSERT",
+    "source_sequence": 1006,
+    "event_timestamp": "2026-12-28T12:06:00Z",
+    "payload": {
+      "patient_id": "P05002",
+      "full_name": "Synthetic Patient 05002",
+      "date_of_birth": "1990-01-01",
+      "city": "Hyderabad",
+      "registration_date": "2026-12-28",
+      "source_system": "CLINIC_SQL",
+      "updated_at": "2026-12-28T12:06:00Z"
+    }
+  },
+  {
+    "entity": "clinics",
+    "business_key": "C001",
+    "operation": "UPDATE",
+    "source_sequence": 1007,
+    "event_timestamp": "2026-12-28T12:07:00Z",
+    "payload": {
+      "clinic_id": "C001",
+      "clinic_name": "CareBridge Synthetic Clinic 01 Revised",
+      "city": "Hyderabad",
+      "region": "South",
+      "active_flag": 1
+    }
+  },
+  {
+    "entity": "billing",
+    "business_key": "B000001",
+    "operation": "UPDATE",
+    "source_sequence": 1008,
+    "event_timestamp": "2026-12-28T12:08:00Z",
+    "payload": {
+      "bill_id": "B000001",
+      "visit_id": "V000001",
+      "bill_date": "2026-12-06",
+      "gross_amount": "3166.00",
+      "discount_amount": "466.60",
+      "net_amount": "2699.40",
+      "bill_status": "ISSUED",
+      "updated_at": "2026-12-28T12:08:00Z"
+    }
+  },
+  {
+    "entity": "billing",
+    "business_key": "B000001",
+    "operation": "UPDATE",
+    "source_sequence": 1008,
+    "event_timestamp": "2026-12-28T12:08:00Z",
+    "payload": {
+      "bill_id": "B000001",
+      "visit_id": "V000001",
+      "bill_date": "2026-12-06",
+      "gross_amount": "3166.00",
+      "discount_amount": "466.60",
+      "net_amount": "2699.40",
+      "bill_status": "ISSUED",
+      "updated_at": "2026-12-28T12:08:00Z"
+    }
+  }
+]

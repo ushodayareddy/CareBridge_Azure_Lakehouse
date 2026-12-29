@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "linked_service": {
+    "name": "CareBridgeLocalStorage",
+    "type": "local_filesystem",
+    "azure_equivalent": "ADLS Gen2 managed identity"
+  },
+  "datasets": [
+    {
+      "name": "patients",
+      "path": "data/landing/patients.csv",
+      "format": "csv",
+      "load_type": "incremental_snapshot",
+      "watermark_column": "updated_at",
+      "columns": [
+        "patient_id",
+        "full_name",
+        "date_of_birth",
+        "city",
+        "registration_date",
+        "source_system",
+        "updated_at"
+      ],
+      "business_key": "patient_id"
+    },
+    {
+      "name": "appointments",
+      "path": "data/landing/appointments.csv",
+      "format": "csv",
+      "load_type": "incremental_snapshot",
+      "watermark_column": "updated_at",
+      "columns": [
+        "appointment_id",
+        "patient_id",
+        "clinic_id",
+        "appointment_datetime",
+        "appointment_status",
+        "booking_channel",
+        "updated_at"
+      ],
+      "business_key": "appointment_id"
+    },
+    {
+      "name": "visits",
+      "path": "data/landing/visits.csv",
+      "format": "csv",
+      "load_type": "incremental_snapshot",
+      "watermark_column": "visit_datetime",
+      "columns": [
+        "visit_id",
+        "appointment_id",
+        "patient_id",
+        "clinic_id",
+        "visit_datetime",
+        "visit_type",
+        "visit_status"
+      ],
+      "business_key": "visit_id"
+    },
+    {
+      "name": "billing",
+      "path": "data/landing/billing.csv",
+      "format": "csv",
+      "load_type": "incremental_snapshot",
+      "watermark_column": "updated_at",
+      "columns": [
+        "bill_id",
+        "visit_id",
+        "bill_date",
+        "gross_amount",
+        "discount_amount",
+        "net_amount",
+        "bill_status",
+        "updated_at"
+      ],
+      "business_key": "bill_id"
+    },
+    {
+      "name": "payments",
+      "path": "data/landing/payments.csv",
+      "format": "csv",
+      "load_type": "incremental_snapshot",
+      "watermark_column": "payment_datetime",
+      "columns": [
+        "payment_id",
+        "bill_id",
+        "payment_datetime",
+        "payment_amount",
+        "payment_status",
+        "payment_reference"
+      ],
+      "business_key": "payment_id"
+    },
+    {
+      "name": "clinics",
+      "path": "data/landing/clinics.csv",
+      "format": "csv",
+      "load_type": "snapshot_diff",
+      "watermark_column": null,
+      "columns": [
+        "clinic_id",
+        "clinic_name",
+        "city",
+        "region",
+        "active_flag"
+      ],
+      "business_key": "clinic_id"
+    },
+    {
+      "name": "cdc_changes",
+      "path": "data/landing/cdc_changes.json",
+      "format": "json_array",
+      "load_type": "append_only",
+      "watermark_column": "source_sequence",
+      "columns": [
+        "entity",
+        "business_key",
+        "operation",
+        "source_sequence",
+        "event_timestamp",
+        "payload"
+      ],
+      "business_key": null
+    }
+  ],
+  "max_attempts": 3,
+  "retry_delay_seconds": 0.2,
+  "min_free_bytes": 67108864,
+  "initial_manifest": "metadata/jyosthna_source_manifest.json",
+  "archive_root": "data/landing/_archive",
+  "bronze_root": "data/bronze",
+  "state_file": "checkpoints/jyothsna_ingestion.sqlite3",
+  "runtime_dir": "outputs/jyothsna",
+  "run_log": "logs/jyothsna/ingestion_runs.jsonl",
+  "quarantine_root": "data/quarantine/jyothsna_ingestion"
+}

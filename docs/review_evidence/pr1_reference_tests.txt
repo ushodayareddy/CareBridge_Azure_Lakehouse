@@ -1,0 +1,141 @@
+test_cdc_append_and_prefix_rewrite (test_jyothsna_ingestion.IngestionTests.test_cdc_append_and_prefix_rewrite) ... {"source": "cdc_changes", "status": "PASS", "batch_id": "jyothsna-ba23184fb9b745dab5d46e4b968cdd9d", "rows_read": 11, "rows_written": 11, "late_or_tied_rows": 0, "watermark_before": null, "watermark": "1008"}
+RUN 97fae66d896d4791ad0ea9a34d38b196 rows_written 11 status PASS
+{"source": "cdc_changes", "status": "PASS", "batch_id": "jyothsna-da193b74c0af4c8f950c7c1d51823ae5", "rows_read": 12, "rows_written": 1, "late_or_tied_rows": 0, "watermark_before": "1008", "watermark": "1008"}
+RUN 3b568ee976fc4216a89dc9fe0f7c83d6 rows_written 1 status PASS
+{"source": "cdc_changes", "status": "SKIPPED_UNCHANGED", "rows_read": 12, "rows_written": 0, "watermark": "1008"}
+RUN 10bf691c19504a4ead8d5efc61b63ffe rows_written 0 status PASS
+{"source": "cdc_changes", "status": "FAIL", "rows_written": 0, "error": "CDC_PREFIX_CHANGED: original event prefix must not be rewritten"}
+RUN 924e8250104d41b58bd1c64ea8adb324 rows_written 0 status FAIL
+ok
+test_concurrent_runs_are_serialized (test_jyothsna_ingestion.IngestionTests.test_concurrent_runs_are_serialized) ... ok
+test_exact_raw_archive_bytes (test_jyothsna_ingestion.IngestionTests.test_exact_raw_archive_bytes) ... {"source": "patients", "status": "PASS", "batch_id": "jyothsna-4f8fc0a6df0448f8a2de506a6837900c", "rows_read": 5000, "rows_written": 5000, "late_or_tied_rows": 0, "watermark_before": null, "watermark": "2026-12-14T17:52:00.000000+00:00"}
+RUN f380ab76bd2c494ab411040f25168c93 rows_written 5000 status PASS
+ok
+test_fails_closed_on_corrupted_committed_batch (test_jyothsna_ingestion.IngestionTests.test_fails_closed_on_corrupted_committed_batch) ... {"source": "patients", "status": "PASS", "batch_id": "jyothsna-9c4664593c4045dcb9f07d2e85bec259", "rows_read": 5000, "rows_written": 5000, "late_or_tied_rows": 0, "watermark_before": null, "watermark": "2026-12-14T17:52:00.000000+00:00"}
+RUN 4c19a6e7ec754c1bb0600ab1876d9968 rows_written 5000 status PASS
+{"source": "patients", "status": "FAIL", "rows_written": 0, "error": "Committed artifact checksum mismatch; restore before proceeding"}
+RUN 6c47c329ab6d48e881125012001b106b rows_written 0 status FAIL
+ok
+test_full_replay_and_hashes (test_jyothsna_ingestion.IngestionTests.test_full_replay_and_hashes) ... {"source": "patients", "status": "PASS", "batch_id": "jyothsna-ad193e7773434e178e653d78858fdff0", "rows_read": 5000, "rows_written": 5000, "late_or_tied_rows": 0, "watermark_before": null, "watermark": "2026-12-14T17:52:00.000000+00:00"}
+RUN 652288b3f5294ab7a9b6e8d4572ae251 rows_written 5000 status PASS
+{"source": "patients", "status": "SKIPPED_UNCHANGED", "rows_read": 5000, "rows_written": 0, "watermark": "2026-12-14T17:52:00.000000+00:00"}
+RUN 72f2825e5fee48a0a660704c6c5e9cf5 rows_written 0 status PASS
+ok
+test_full_to_incremental_explicit_and_config_onboarding (test_jyothsna_ingestion.IngestionTests.test_full_to_incremental_explicit_and_config_onboarding) ... PASS verified 1 committed batches across 1 sources; raw/Bronze hashes and watermark ledger consistent
+PASS aggregate Bronze rows: 5000
+{"source": "patients", "status": "FAIL", "rows_written": 0, "error": "INITIAL_FULL_REQUIRED: run full before incremental"}
+RUN 1c7232cffb9247bb895bc7d8e546c1aa rows_written 0 status FAIL
+{"source": "new_source", "status": "PASS", "batch_id": "jyothsna-18751304d0cd4b7da1419dbd872d14cc", "rows_read": 1, "rows_written": 1, "late_or_tied_rows": 0, "watermark_before": null, "watermark": null}
+RUN e242257c6263462b8ff17e63e60cfa9f rows_written 1 status PASS
+{"source": "new_source", "status": "SKIPPED_UNCHANGED", "rows_read": 1, "rows_written": 0, "watermark": null}
+RUN 68b7bcd7dd0c42f7a14fddfc5552fab0 rows_written 0 status PASS
+{"source": "new_source", "status": "PASS", "batch_id": "jyothsna-16ad948b3d074a0390fdbfa8c3078be6", "rows_read": 1, "rows_written": 1, "late_or_tied_rows": 0, "watermark_before": null, "watermark": null}
+RUN 0cbe9d9b47234d53b3155e451e588633 rows_written 1 status PASS
+{"source": "new_source", "status": "PASS", "batch_id": "jyothsna-7e0d54d7e93147ef8734ad6eb0738cc8", "rows_read": 1, "rows_written": 1, "late_or_tied_rows": 0, "watermark_before": null, "watermark": null}
+RUN 392e4fece13848d0b84342636905c1f2 rows_written 1 status PASS
+ok
+test_governance_projection_and_denied_roles (test_jyothsna_ingestion.IngestionTests.test_governance_projection_and_denied_roles) ... ok
+test_manifest_mismatch_does_not_commit (test_jyothsna_ingestion.IngestionTests.test_manifest_mismatch_does_not_commit) ... {"source": "patients", "status": "FAIL", "rows_written": 0, "error": "INITIAL_CHECKSUM_MISMATCH: source differs from the agreed baseline"}
+RUN e6402606c3e149bcb51b71634aa119be rows_written 0 status FAIL
+ok
+test_recovery_tied_late_and_schema_drift (test_jyothsna_ingestion.IngestionTests.test_recovery_tied_late_and_schema_drift) ... {"source": "patients", "status": "PASS", "batch_id": "jyothsna-3eede2ccd17440a7aaacb34d8bcc1b47", "rows_read": 5000, "rows_written": 5000, "late_or_tied_rows": 0, "watermark_before": null, "watermark": "2026-12-14T17:52:00.000000+00:00"}
+RUN cda0c843a16a460db74d733b5513f382 rows_written 5000 status PASS
+BASELINE committed watermark: 2026-12-14T17:52:00.000000+00:00 Bronze rows: 5000
+{"source": "patients", "status": "FAIL", "rows_written": 0, "error": "INJECTED_BEFORE_WATERMARK_COMMIT"}
+RUN 5a3ac41f907c4f1bbf57f3ecfe088c29 rows_written 0 status FAIL
+PASS WATERMARK_FAILURE: injected future watermark discarded; failed batch committed 0 rows
+{"source": "patients", "status": "PASS", "batch_id": "jyothsna-6a5f25ef2d264ec8a78f121f769d46c3", "rows_read": 5003, "rows_written": 4, "late_or_tied_rows": 2, "watermark_before": "2026-12-14T17:52:00.000000+00:00", "watermark": "2026-12-28T18:01:00.000000+00:00"}
+RUN 0e2bad90ae904bc88acb7247575cbd4d rows_written 4 status PASS
+PASS WATERMARK_RECOVERY: 4 changed/new rows recovered (2 tied/late), no records skipped
+{"source": "patients", "status": "SKIPPED_UNCHANGED", "rows_read": 5003, "rows_written": 0, "watermark": "2026-12-28T18:01:00.000000+00:00"}
+RUN 428de881dad14683b0da70d84af68528 rows_written 0 status PASS
+PASS INCREMENTAL_REPLAY: 0 additional rows
+{"source": "patients", "status": "FAIL", "rows_written": 0, "error": "SCHEMA_DRIFT: CSV header differs from configured ordered schema"}
+RUN 98b1dc63a0ed4977bc30424e4af055a3 rows_written 0 status FAIL
+PASS SCHEMA_DRIFT: unauthorized header rename quarantined; committed outputs and watermark unchanged
+{"source": "patients", "status": "SKIPPED_UNCHANGED", "rows_read": 5003, "rows_written": 0, "watermark": "2026-12-28T18:01:00.000000+00:00"}
+RUN 351c4dd118f94bd0a5d5ffd6454b0383 rows_written 0 status PASS
+ok
+test_transient_retry_bounded (test_jyothsna_ingestion.IngestionTests.test_transient_retry_bounded) ... PASS verified 2 committed batches across 1 sources; raw/Bronze hashes and watermark ledger consistent
+PASS aggregate Bronze rows: 5004
+PASS SCHEMA_RECOVERY: corrected rerun has 0 duplicates
+ALL ISOLATED RECOVERY DRILLS PASSED; TEAM BASELINE UNCHANGED
+{"source": "patients", "status": "PASS", "batch_id": "jyothsna-4c29a52f0fd64cf3a31745fc705cd872", "rows_read": 5000, "rows_written": 5000, "late_or_tied_rows": 0, "watermark_before": null, "watermark": "2026-12-14T17:52:00.000000+00:00"}
+RUN 5ae915f5e90440f9883543be015645d8 rows_written 5000 status PASS
+ok
+test_blank_and_duplicate_keys_quarantined (test_jyothsna_review.ReviewTests.test_blank_and_duplicate_keys_quarantined) ... {"source": "patients", "status": "PASS", "batch_id": "jyothsna-9d11688345dc46de938c539d3a8a44a6", "rows_read": 2, "rows_written": 2, "late_or_tied_rows": 0, "watermark_before": null, "watermark": "2026-12-07T16:23:00.000000+00:00"}
+RUN c9789bfa3ef044b69aabc8f10bc6e64c rows_written 2 status PASS
+{"source": "patients", "status": "FAIL", "rows_written": 0, "error": "SCHEMA_DRIFT: blank business key"}
+RUN 32f8651c6d244586aad89a54e9bf2334 rows_written 0 status FAIL
+{"source": "patients", "status": "FAIL", "rows_written": 0, "error": "SCHEMA_DRIFT: duplicate business key"}
+RUN 44fa8bb6c26b4d6f857ae0364e6718b1 rows_written 0 status FAIL
+ok
+test_config_aware_cli_verify (test_jyothsna_review.ReviewTests.test_config_aware_cli_verify) ... {"source": "patients", "status": "PASS", "batch_id": "jyothsna-4015026425c74594a8eb6d0b2bfbb013", "rows_read": 2, "rows_written": 2, "late_or_tied_rows": 0, "watermark_before": null, "watermark": "2026-12-07T16:23:00.000000+00:00"}
+RUN 9ea63900b02547a5aac645561c8c7b08 rows_written 2 status PASS
+ok
+test_directory_sync_after_rename (test_jyothsna_review.ReviewTests.test_directory_sync_after_rename) ... ok
+test_free_space_guard_and_retention (test_jyothsna_review.ReviewTests.test_free_space_guard_and_retention) ... {"source": "patients", "status": "FAIL", "rows_written": 0, "error": "Insufficient free storage; archive old raw snapshots before retry"}
+RUN e7e0e28569464edaa7d53ba587872e69 rows_written 0 status FAIL
+{"source": "patients", "status": "PASS", "batch_id": "jyothsna-e05ef99274e048d6a55dca1ad6b7fc15", "rows_read": 2, "rows_written": 2, "late_or_tied_rows": 0, "watermark_before": null, "watermark": "2026-12-07T16:23:00.000000+00:00"}
+RUN 272008232f1e454e96144277ef940a73 rows_written 2 status PASS
+{"source": "patients", "status": "PASS", "batch_id": "jyothsna-64dba609794840edbefacd8f580ba5ee", "rows_read": 2, "rows_written": 1, "late_or_tied_rows": 1, "watermark_before": "2026-12-07T16:23:00.000000+00:00", "watermark": "2026-12-07T16:23:00.000000+00:00"}
+RUN 9d1af5d3271b4eb1ab8c45e1cf271027 rows_written 1 status PASS
+PASS retention removed 1 old raw snapshots; kept latest 1 per source and all Bronze
+PASS retention removed 0 old raw snapshots; kept latest 1 per source and all Bronze
+PASS verified 2 committed batches across 1 sources; raw/Bronze hashes and watermark ledger consistent
+PASS aggregate Bronze rows: 3
+NOTICE 1 retired historical raw snapshots; their hashes remain recorded but bytes are no longer locally verifiable
+{"source": "patients", "status": "SKIPPED_UNCHANGED", "rows_read": 2, "rows_written": 0, "watermark": "2026-12-07T16:23:00.000000+00:00"}
+RUN 2bfac77ce48a4951a08a20970e6b20b3 rows_written 0 status PASS
+ok
+test_gitignore_preserves_team_rules (test_jyothsna_review.ReviewTests.test_gitignore_preserves_team_rules) ... ok
+test_history_audit_separate_from_routine (test_jyothsna_review.ReviewTests.test_history_audit_separate_from_routine) ... {"source": "patients", "status": "PASS", "batch_id": "jyothsna-881aca7914ce4e6889f3de519df25d63", "rows_read": 2, "rows_written": 2, "late_or_tied_rows": 0, "watermark_before": null, "watermark": "2026-12-07T16:23:00.000000+00:00"}
+RUN 6d7197d39b6a4bd28ec666c4114f81e4 rows_written 2 status PASS
+{"source": "patients", "status": "PASS", "batch_id": "jyothsna-b81d645cb2f74b40898f6a50c2386084", "rows_read": 2, "rows_written": 1, "late_or_tied_rows": 1, "watermark_before": "2026-12-07T16:23:00.000000+00:00", "watermark": "2026-12-07T16:23:00.000000+00:00"}
+RUN 6e3f9e9e03244847a705ffb00944bc37 rows_written 1 status PASS
+{"source": "patients", "status": "SKIPPED_UNCHANGED", "rows_read": 2, "rows_written": 0, "watermark": "2026-12-07T16:23:00.000000+00:00"}
+RUN d6f00e535afc4299874a641adf953b45 rows_written 0 status PASS
+ok
+test_malformed_cdc_quarantined (test_jyothsna_review.ReviewTests.test_malformed_cdc_quarantined) ... {"source": "cdc_changes", "status": "PASS", "batch_id": "jyothsna-54e226aaaef44faabe96304896aa4105", "rows_read": 11, "rows_written": 11, "late_or_tied_rows": 0, "watermark_before": null, "watermark": "1008"}
+RUN eff1d91f989f4e57981a676f2c6f0261 rows_written 11 status PASS
+{"source": "cdc_changes", "status": "FAIL", "rows_written": 0, "error": "SCHEMA_DRIFT: invalid source encoding, structure or contract"}
+RUN cae4630445084f1e87d6e63cae893e40 rows_written 0 status FAIL
+{"source": "cdc_changes", "status": "FAIL", "rows_written": 0, "error": "SCHEMA_DRIFT: invalid source encoding, structure or contract"}
+RUN a74a081b2d504c04b71a375fe0e8e688 rows_written 0 status FAIL
+{"source": "cdc_changes", "status": "FAIL", "rows_written": 0, "error": "SCHEMA_DRIFT: invalid source encoding, structure or contract"}
+RUN a574e92eb15d41e99573b38fb6ac1213 rows_written 0 status FAIL
+{"source": "cdc_changes", "status": "FAIL", "rows_written": 0, "error": "SCHEMA_DRIFT: invalid source encoding, structure or contract"}
+RUN b07c809ec6d045468f368b3a2b84ced3 rows_written 0 status FAIL
+ok
+test_restricted_allowlist_before_publication (test_jyothsna_review.ReviewTests.test_restricted_allowlist_before_publication) ... ok
+test_retry_delay_validation (test_jyothsna_review.ReviewTests.test_retry_delay_validation) ... ok
+test_reverting_snapshot_and_legacy_index_upgrade (test_jyothsna_review.ReviewTests.test_reverting_snapshot_and_legacy_index_upgrade) ... {"source": "patients", "status": "PASS", "batch_id": "jyothsna-bd20430e998446a1af4c40f524e17a8e", "rows_read": 2, "rows_written": 2, "late_or_tied_rows": 0, "watermark_before": null, "watermark": "2026-12-07T16:23:00.000000+00:00"}
+RUN 3af175c578b546e6bb724ef9256e50a7 rows_written 2 status PASS
+{"source": "patients", "status": "PASS", "batch_id": "jyothsna-ec88fb1c20064c669d1606f13d46ffe6", "rows_read": 2, "rows_written": 1, "late_or_tied_rows": 1, "watermark_before": "2026-12-07T16:23:00.000000+00:00", "watermark": "2026-12-07T16:23:00.000000+00:00"}
+RUN 28005e34930f4ef0ae37b82c91cf0465 rows_written 1 status PASS
+{"source": "patients", "status": "PASS", "batch_id": "jyothsna-9fe87588f7134f52ae2994e875e73e57", "rows_read": 2, "rows_written": 1, "late_or_tied_rows": 1, "watermark_before": "2026-12-07T16:23:00.000000+00:00", "watermark": "2026-12-07T16:23:00.000000+00:00"}
+RUN 93dd5d43ad5a49b1a91380c53e474e1a rows_written 1 status PASS
+{"source": "patients", "status": "SKIPPED_UNCHANGED", "rows_read": 2, "rows_written": 0, "watermark": "2026-12-07T16:23:00.000000+00:00"}
+RUN 44c4ae8fd77847c7ba73bc8a766573d3 rows_written 0 status PASS
+ok
+test_spreadsheet_prefixes (test_jyothsna_review.ReviewTests.test_spreadsheet_prefixes) ... ok
+test_streamed_large_csv_without_read_bytes (test_jyothsna_review.ReviewTests.test_streamed_large_csv_without_read_bytes) ... {"source": "patients", "status": "PASS", "batch_id": "jyothsna-5009e8d9741f42ddb7575d03e3807076", "rows_read": 25000, "rows_written": 25000, "late_or_tied_rows": 0, "watermark_before": null, "watermark": "2026-11-30T11:14:00.000000+00:00"}
+RUN 1effd241e9b94dcc8f42299ebe7a8063 rows_written 25000 status PASS
+PASS verified 1 committed batches across 1 sources; raw/Bronze hashes and watermark ledger consistent
+PASS aggregate Bronze rows: 25000
+{"source": "patients", "status": "SKIPPED_UNCHANGED", "rows_read": 25000, "rows_written": 0, "watermark": "2026-11-30T11:14:00.000000+00:00"}
+RUN 30370c602cf0489397604e867ad1f95d rows_written 0 status PASS
+ok
+test_verifier_bad_manifest_path (test_jyothsna_review.ReviewTests.test_verifier_bad_manifest_path) ... ok
+test_verifier_rejects_malformed_cdc_even_with_matching_hash (test_jyothsna_review.ReviewTests.test_verifier_rejects_malformed_cdc_even_with_matching_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 4.797s
+
+OK
+PASS patients.csv: 5,000 records, SHA-256 verified
+PASS appointments.csv: 16,000 records, SHA-256 verified
+PASS visits.csv: 12,000 records, SHA-256 verified
+PASS billing.csv: 10,000 records, SHA-256 verified
+PASS payments.csv: 9,500 records, SHA-256 verified
+PASS clinics.csv: 20 records, SHA-256 verified

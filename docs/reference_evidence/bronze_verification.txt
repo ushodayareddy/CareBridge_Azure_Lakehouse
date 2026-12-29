@@ -1,0 +1,2 @@
+PASS verified 7 committed batches across 7 sources; raw/Bronze hashes and watermark ledger consistent
+PASS aggregate Bronze rows: 52531

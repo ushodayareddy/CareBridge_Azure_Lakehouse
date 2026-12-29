@@ -1,0 +1,8 @@
+{"source": "patients", "status": "SKIPPED_UNCHANGED", "rows_read": 5000, "rows_written": 0, "watermark": "2026-12-14T17:52:00.000000+00:00"}
+{"source": "appointments", "status": "SKIPPED_UNCHANGED", "rows_read": 16000, "rows_written": 0, "watermark": "2026-12-28T10:00:00.000000+00:00"}
+{"source": "visits", "status": "SKIPPED_UNCHANGED", "rows_read": 12000, "rows_written": 0, "watermark": "2026-12-18T18:19:00.000000+00:00"}
+{"source": "billing", "status": "SKIPPED_UNCHANGED", "rows_read": 10000, "rows_written": 0, "watermark": "2026-12-18T18:49:00.000000+00:00"}
+{"source": "payments", "status": "SKIPPED_UNCHANGED", "rows_read": 9500, "rows_written": 0, "watermark": "2026-12-18T19:29:00.000000+00:00"}
+{"source": "clinics", "status": "SKIPPED_UNCHANGED", "rows_read": 20, "rows_written": 0, "watermark": null}
+{"source": "cdc_changes", "status": "SKIPPED_UNCHANGED", "rows_read": 11, "rows_written": 0, "watermark": "1008"}
+RUN 9b612c97172e4351aa4c420783119c6a rows_written 0 status PASS
