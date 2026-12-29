@@ -1,0 +1,21 @@
+{"source": "patients", "status": "PASS", "batch_id": "jyothsna-62e266e99c6949dca5651a0aec7f1f9d", "rows_read": 5000, "rows_written": 5000, "late_or_tied_rows": 0, "watermark_before": null, "watermark": "2026-12-14T17:52:00.000000+00:00"}
+RUN 8358eeb09cfc4efc9ce0a289ea30b58f rows_written 5000 status PASS
+BASELINE committed watermark: 2026-12-14T17:52:00.000000+00:00 Bronze rows: 5000
+{"source": "patients", "status": "FAIL", "rows_written": 0, "error": "INJECTED_BEFORE_WATERMARK_COMMIT"}
+RUN 4e99b66cbc7d44f5adaf24acac87d962 rows_written 0 status FAIL
+PASS WATERMARK_FAILURE: injected future watermark discarded; failed batch committed 0 rows
+{"source": "patients", "status": "PASS", "batch_id": "jyothsna-d4431090781242d095338e47b5e5691d", "rows_read": 5003, "rows_written": 4, "late_or_tied_rows": 2, "watermark_before": "2026-12-14T17:52:00.000000+00:00", "watermark": "2026-12-28T18:01:00.000000+00:00"}
+RUN e54f9a5296fe4149855d9ef0e074926b rows_written 4 status PASS
+PASS WATERMARK_RECOVERY: 4 changed/new rows recovered (2 tied/late), no records skipped
+{"source": "patients", "status": "SKIPPED_UNCHANGED", "rows_read": 5003, "rows_written": 0, "watermark": "2026-12-28T18:01:00.000000+00:00"}
+RUN d4d482b66f544915911fe6b2b2573ae7 rows_written 0 status PASS
+PASS INCREMENTAL_REPLAY: 0 additional rows
+{"source": "patients", "status": "FAIL", "rows_written": 0, "error": "SCHEMA_DRIFT: CSV header differs from configured ordered schema"}
+RUN 4a438c042a034c12b7d5e1df45920b37 rows_written 0 status FAIL
+PASS SCHEMA_DRIFT: unauthorized header rename quarantined; committed outputs and watermark unchanged
+{"source": "patients", "status": "SKIPPED_UNCHANGED", "rows_read": 5003, "rows_written": 0, "watermark": "2026-12-28T18:01:00.000000+00:00"}
+RUN 75d0aa35aee143809b992f7b1420464f rows_written 0 status PASS
+PASS verified 2 committed batches across 1 sources; raw/Bronze hashes and watermark ledger consistent
+PASS aggregate Bronze rows: 5004
+PASS SCHEMA_RECOVERY: corrected rerun has 0 duplicates
+ALL ISOLATED RECOVERY DRILLS PASSED; TEAM BASELINE UNCHANGED
