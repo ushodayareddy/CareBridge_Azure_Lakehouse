@@ -1,0 +1,41 @@
+{
+  "scope": "MySQL source baseline verification and session-local correction probe",
+  "counts": {
+    "patients": 5000,
+    "clinics": 20,
+    "appointments": 16000,
+    "visits": 12000,
+    "billing": 10000,
+    "payments": 9500
+  },
+  "billing_totals": {
+    "gross_amount": "76922959.00",
+    "discount_amount": "5799427.00",
+    "net_amount": "71123532.00"
+  },
+  "patient_projection_verified": true,
+  "correction_probe": {
+    "bill_id": "B000001",
+    "before": {
+      "gross": "3166.00",
+      "discount": "316.60",
+      "net": "2849.40",
+      "successful_payments": "2849.40",
+      "collection_status": "FULLY_PAID",
+      "source_sequence": 0
+    },
+    "after": {
+      "gross": "3166.00",
+      "discount": "466.60",
+      "net": "2699.40",
+      "successful_payments": "2849.40",
+      "collection_status": "OVERPAID",
+      "source_sequence": 1008
+    },
+    "net_delta": "-150.00",
+    "first_update_rows": 1,
+    "duplicate_update_rows": 0,
+    "bill_rows": 1
+  },
+  "silver_gold_reconciliation": "PENDING_TARGET"
+}

@@ -1,0 +1,11 @@
+-- PENDING: Ushodaya's SCD Type 2 output and interval conventions are not available.
+-- This template is intentionally commented out. Confirm table/column names and
+-- whether effective_to is exclusive before enabling it. No history is fabricated.
+-- Example contract for review only, using half-open UTC intervals [from, to).
+-- SET @clinic_id = 'C001';
+-- SET @as_of_utc = '2026-11-01 00:00:00';
+-- SELECT clinic_id, clinic_name, city, region, effective_from, effective_to, current_flag
+-- FROM gold_clinic_history
+-- WHERE clinic_id = @clinic_id AND effective_from <= @as_of_utc
+--   AND (effective_to IS NULL OR @as_of_utc < effective_to)
+-- ORDER BY effective_from DESC;

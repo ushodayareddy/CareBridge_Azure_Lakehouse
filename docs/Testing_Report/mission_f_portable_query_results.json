@@ -1,0 +1,38 @@
+{
+  "scope": "SQLite in-memory portability check; monetary values stored as integer minor units",
+  "mysql_execution": "PENDING_AUTHENTICATED_CONNECTION",
+  "historical_query": "PENDING_SCD_OUTPUT",
+  "queries": {
+    "1": {
+      "result_rows": 5819,
+      "status": "PASS"
+    },
+    "2": {
+      "result_rows": 20,
+      "status": "PASS"
+    },
+    "3": {
+      "result_rows": 60,
+      "status": "PASS"
+    },
+    "4": {
+      "result_rows": 10000,
+      "status": "PASS"
+    },
+    "5": {
+      "result_rows": 11301,
+      "status": "PASS"
+    },
+    "6": {
+      "result_rows": 20,
+      "status": "PASS"
+    }
+  },
+  "net_revenue": "71123532",
+  "collection_buckets": {
+    "FULLY_PAID": 8500,
+    "PARTIALLY_PAID": 300,
+    "OVERPAID": 200,
+    "UNPAID": 1000
+  }
+}

@@ -1,36 +1,36 @@
 # Shreya’s screenshot checklist
 
-Only the source inspection screenshot has been captured. It shows the generated inspection summary in Notepad. All other screenshots remain pending. Earlier isolated unit tests are recorded separately and do not establish a live pipeline or SQL deployment.
+The inspection, source scorecard and SQLite portability summary have screenshots. MySQL results are recorded in text and JSON. Dedicated MySQL screenshots and live pipeline evidence remain pending.
 
 | No. | Evidence | Screenshot state |
 | ---: | --- | --- |
 | 1 | Dataset inspection and row counts | Captured in `Screenshots/Shreya/Mission_E/dataset_inspection.jpg` |
-| 2 | Null validation | Pending execution screenshot |
-| 3 | Duplicate detection | Pending execution screenshot |
-| 4 | Timestamp validation | Pending execution screenshot |
-| 5 | Referential integrity | Pending execution screenshot |
-| 6 | Financial validation | Pending execution screenshot |
-| 7 | Accepted and rejected records | Pending execution screenshot |
+| 2 | Null validation | Source validation executed; dedicated screenshot pending |
+| 3 | Duplicate detection | Source validation executed; dedicated screenshot pending |
+| 4 | Timestamp validation | Source validation executed; dedicated screenshot pending |
+| 5 | Referential integrity | Source validation executed; dedicated screenshot pending |
+| 6 | Financial validation | Source validation executed; dedicated screenshot pending |
+| 7 | Accepted and rejected records | Baseline has no rejected records; isolated tests cover rejection |
 | 8 | Source-to-target reconciliation | Pending actual target |
 | 9 | Critical quality gate failure | Pending execution screenshot |
 | 10 | Successful quality gate | Pending actual target |
-| 11 | Dataset quality scorecard | Pending execution screenshot |
+| 11 | Dataset quality scorecard | Captured in `Screenshots/Shreya/Mission_E/source_quality_scorecard.jpg` |
 | 12 | Corrected batch rerun | Pending integrated rerun |
-| 13 | MySQL database creation | Pending Mission F |
-| 14 | Table creation and relationships | Pending Mission F |
-| 15 | Dataset import | Pending Mission F |
-| 16 | Daily appointments query | Pending Mission F |
-| 17 | Appointment performance query | Pending Mission F |
-| 18 | Monthly revenue query | Pending Mission F |
-| 19 | Payment reconciliation query | Pending Mission F |
-| 20 | Patient visit frequency query | Pending Mission F |
-| 21 | Clinic scorecard query | Pending Mission F |
+| 13 | MySQL database creation | Executed; screenshot pending |
+| 14 | Table creation and relationships | Executed; screenshot pending |
+| 15 | Dataset import | Verified; screenshot pending |
+| 16 | Daily appointments query | MySQL executed; screenshot pending |
+| 17 | Appointment performance query | MySQL executed; screenshot pending |
+| 18 | Monthly revenue query | MySQL executed; screenshot pending |
+| 19 | Payment reconciliation query | MySQL executed; screenshot pending |
+| 20 | Patient visit frequency query | MySQL executed; screenshot pending |
+| 21 | Clinic scorecard query | MySQL executed; screenshot pending |
 | 22 | Historical dimension lookup | Pending SCD output and Mission F |
 | 23 | Power BI clinic performance | Pending dashboard |
 | 24 | Power BI revenue analytics | Pending dashboard |
 | 25 | Power BI data quality | Pending dashboard |
 | 26 | Power BI operational scorecard | Pending dashboard |
 
-Failure-testing evidence is also pending. Capture the before/after billing correction and failed/recovered pipeline results after the corresponding tests execute. Use `Screenshots/Shreya/Failure_Testing/` for those images. Use the MySQL Workbench result grid for SQL evidence and the Power BI Desktop report pages for dashboard evidence. Avoid credentials and patient names or birth dates in every capture.
+The SQL portability summary is captured in `Screenshots/Shreya/Mission_F/sql_portability_checks.jpg`. It documents SQLite execution. A separate MySQL correction probe and isolated partial-publication tests have executed. Capture their results in `Screenshots/Shreya/Failure_Testing/`. A live shared pipeline recovery remains pending. Use the MySQL Workbench result grid for SQL evidence and the Power BI Desktop report pages for dashboard evidence. Avoid credentials and patient names or birth dates in every capture.
 
 Verify the individual branch on GitHub after pushing the screenshot.

@@ -1,0 +1,13 @@
+CAREBRIDGE | SQL PORTABILITY CHECK
+Engine: SQLite in memory; MySQL execution pending
+
+01  Daily appointments                5,819 rows  PASS
+02  Appointment performance              20 rows  PASS
+03  Monthly revenue                      60 rows  PASS
+04  Billing/payment reconciliation   10,000 rows  PASS
+05  Patient visit frequency          11,301 rows  PASS
+06  Clinic scorecard                     20 rows  PASS
+
+Net revenue: 71,123,532.00
+Historical lookup: pending SCD output
+Amounts checked in integer minor units.
