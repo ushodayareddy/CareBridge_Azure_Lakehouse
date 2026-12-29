@@ -1,0 +1,59 @@
+{
+  "synthetic_only": true,
+  "seed": 20261229,
+  "format": "UTF-8; LF; comma-delimited CSV; UTC ISO 8601; JSON array CDC",
+  "datasets": {
+    "patients.csv": {
+      "rows": 5000,
+      "sha256": "312d5fc47f0f8a42b76579b85589ac0d530d7415740b7f6dfc3b71a0ae0c5d4a",
+      "bytes": 468287
+    },
+    "appointments.csv": {
+      "rows": 16000,
+      "sha256": "cfde687e5a88f3ca29d9e4995f5f6010764f9f9adef0c242b4d75ae8a80ca770",
+      "bytes": 1265562
+    },
+    "visits.csv": {
+      "rows": 12000,
+      "sha256": "ae29235bc07bc05fbc03f0c87fb87be7a2f0859e38dc19df9cf1f69c9c3d39e6",
+      "bytes": 847890
+    },
+    "billing.csv": {
+      "rows": 10000,
+      "sha256": "7cce7ab425a8317a84aa35ed6fde1060525821c670e34a4a9c9cba8d35501f4f",
+      "bytes": 782535
+    },
+    "payments.csv": {
+      "rows": 9500,
+      "sha256": "0c4e7081c83e61abcca36d06794e1fc188b4ae22f3091f0e8c45a75f7351722d",
+      "bytes": 685975
+    },
+    "clinics.csv": {
+      "rows": 20,
+      "sha256": "43180e1b90b58cb17c13e48e23e2027262228f5042a2cc1402a75a8b76349820",
+      "bytes": 1078
+    },
+    "cdc_changes.json": {
+      "rows": 11,
+      "sha256": "6ff2e6a658fb1b349f75e32961d8bd5646ce1f41fb383c0ef60f37bedfc208de",
+      "bytes": 4627
+    }
+  },
+  "baseline_finances": {
+    "gross_amount": "76922959.00",
+    "discount_amount": "5799427.00",
+    "net_amount": "71123532.00"
+  },
+  "payment_success_total": "63029526.73",
+  "late_billing_correction": {
+    "bill_id": "B000001",
+    "original_net": "2849.40",
+    "corrected_net": "2699.40",
+    "net_revenue_delta": "-150.00"
+  },
+  "payment_status_counts": {
+    "SUCCESS": 9000,
+    "FAILED": 300,
+    "PENDING": 200
+  }
+}
