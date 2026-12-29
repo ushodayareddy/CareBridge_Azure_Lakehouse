@@ -1,0 +1,256 @@
+=================================================================
+CAREBRIDGE HEALTHCARE SOURCE PROFILING
+=================================================================
+
+=================================================================
+DATASET: PATIENTS
+=================================================================
+Total records       : 5000
+Total columns       : 7
+Primary key         : patient_id
+Duplicate keys      : 0
+Missing cells       : 0
+Missing columns     : []
+Additional columns  : []
+Column compatibility: PASS
+
+COLUMN NAMES
+['patient_id', 'full_name', 'date_of_birth', 'city', 'registration_date', 'source_system', 'updated_at']
+
+MISSING VALUES
+
+UPDATED_AT FORMAT SAMPLES
+['2026-11-30T11:14:00Z', '2026-12-07T16:23:00Z', '2026-10-10T14:18:00Z']
+
+=================================================================
+DATASET: APPOINTMENTS
+=================================================================
+Total records       : 16000
+Total columns       : 7
+Primary key         : appointment_id
+Duplicate keys      : 0
+Missing cells       : 0
+Missing columns     : []
+Additional columns  : []
+Column compatibility: PASS
+
+COLUMN NAMES
+['appointment_id', 'patient_id', 'clinic_id', 'appointment_datetime', 'appointment_status', 'booking_channel', 'updated_at']
+
+MISSING VALUES
+
+APPOINTMENT_STATUS DISTRIBUTION
+appointment_status
+COMPLETED    12000
+CANCELLED     1800
+NO_SHOW       1200
+SCHEDULED     1000
+
+BOOKING_CHANNEL DISTRIBUTION
+booking_channel
+PHONE      4077
+ONLINE     3987
+PARTNER    3976
+WALK_IN    3960
+
+UPDATED_AT FORMAT SAMPLES
+['2026-12-06T17:39:00Z', '2026-11-23T15:37:00Z', '2026-11-21T11:23:00Z']
+
+APPOINTMENT_DATETIME FORMAT SAMPLES
+['2026-12-06T17:24:00Z', '2026-11-23T15:22:00Z', '2026-11-21T11:08:00Z']
+
+=================================================================
+DATASET: VISITS
+=================================================================
+Total records       : 12000
+Total columns       : 7
+Primary key         : visit_id
+Duplicate keys      : 0
+Missing cells       : 0
+Missing columns     : []
+Additional columns  : []
+Column compatibility: PASS
+
+COLUMN NAMES
+['visit_id', 'appointment_id', 'patient_id', 'clinic_id', 'visit_datetime', 'visit_type', 'visit_status']
+
+MISSING VALUES
+
+VISIT_STATUS DISTRIBUTION
+visit_status
+COMPLETED    12000
+
+VISIT_TYPE DISTRIBUTION
+visit_type
+DIAGNOSTICS     4074
+FOLLOW_UP       4040
+CONSULTATION    3886
+
+VISIT_DATETIME FORMAT SAMPLES
+['2026-12-06T17:44:00Z', '2026-11-23T15:42:00Z', '2026-11-21T11:28:00Z']
+
+=================================================================
+DATASET: BILLING
+=================================================================
+Total records       : 10000
+Total columns       : 8
+Primary key         : bill_id
+Duplicate keys      : 0
+Missing cells       : 0
+Missing columns     : []
+Additional columns  : []
+Column compatibility: PASS
+
+COLUMN NAMES
+['bill_id', 'visit_id', 'bill_date', 'gross_amount', 'discount_amount', 'net_amount', 'bill_status', 'updated_at']
+
+MISSING VALUES
+
+BILL_STATUS DISTRIBUTION
+bill_status
+ISSUED    10000
+
+UPDATED_AT FORMAT SAMPLES
+['2026-12-06T18:14:00Z', '2026-11-23T16:12:00Z', '2026-11-21T11:58:00Z']
+
+BILL_DATE FORMAT SAMPLES
+['2026-12-06', '2026-11-23', '2026-11-21']
+
+GROSS_AMOUNT
+Raw total       : 76922959.00
+Invalid amounts : 0
+Negative values : 0
+
+DISCOUNT_AMOUNT
+Raw total       : 5799427.00
+Invalid amounts : 0
+Negative values : 0
+
+NET_AMOUNT
+Raw total       : 71123532.00
+Invalid amounts : 0
+Negative values : 0
+
+=================================================================
+DATASET: PAYMENTS
+=================================================================
+Total records       : 9500
+Total columns       : 6
+Primary key         : payment_id
+Duplicate keys      : 0
+Missing cells       : 0
+Missing columns     : []
+Additional columns  : []
+Column compatibility: PASS
+
+COLUMN NAMES
+['payment_id', 'bill_id', 'payment_datetime', 'payment_amount', 'payment_status', 'payment_reference']
+
+MISSING VALUES
+
+PAYMENT_STATUS DISTRIBUTION
+payment_status
+SUCCESS    9000
+FAILED      300
+PENDING     200
+
+PAYMENT_DATETIME FORMAT SAMPLES
+['2026-12-06T18:54:00Z', '2026-11-23T16:52:00Z', '2026-11-21T12:38:00Z']
+
+PAYMENT_AMOUNT
+Raw total       : 66532449.28
+Invalid amounts : 0
+Negative values : 0
+
+=================================================================
+DATASET: CLINICS
+=================================================================
+Total records       : 20
+Total columns       : 5
+Primary key         : clinic_id
+Duplicate keys      : 0
+Missing cells       : 0
+Missing columns     : []
+Additional columns  : []
+Column compatibility: PASS
+
+COLUMN NAMES
+['clinic_id', 'clinic_name', 'city', 'region', 'active_flag']
+
+MISSING VALUES
+
+ACTIVE_FLAG DISTRIBUTION
+active_flag
+1    20
+
+=================================================================
+CDC DATASET INSPECTION
+=================================================================
+Total events : 11
+Available columns : ['business_key', 'entity', 'event_timestamp', 'operation', 'payload', 'source_sequence']
+
+CDC ENTITIES
+patients : 8
+clinics : 1
+billing : 2
+
+CDC OPERATIONS
+UPDATE : 8
+INSERT : 2
+DELETE : 1
+
+CDC PAYLOAD STRUCTURE
+
+Entity          : patients
+Operation       : UPDATE
+Payload type    : dict
+Source sequence : 1001
+Event timestamp : 2026-12-28T12:01:00Z
+Payload columns : ['city', 'date_of_birth', 'full_name', 'patient_id', 'registration_date', 'source_system', 'updated_at']
+
+Entity          : patients
+Operation       : INSERT
+Payload type    : dict
+Source sequence : 1003
+Event timestamp : 2026-12-28T12:03:00Z
+Payload columns : ['city', 'date_of_birth', 'full_name', 'patient_id', 'registration_date', 'source_system', 'updated_at']
+
+Entity          : patients
+Operation       : DELETE
+Payload type    : dict
+Source sequence : 1005
+Event timestamp : 2026-12-28T12:05:00Z
+Payload columns : ['patient_id']
+
+Entity          : clinics
+Operation       : UPDATE
+Payload type    : dict
+Source sequence : 1007
+Event timestamp : 2026-12-28T12:07:00Z
+Payload columns : ['active_flag', 'city', 'clinic_id', 'clinic_name', 'region']
+
+Entity          : billing
+Operation       : UPDATE
+Payload type    : dict
+Source sequence : 1008
+Event timestamp : 2026-12-28T12:08:00Z
+Payload columns : ['bill_date', 'bill_id', 'bill_status', 'discount_amount', 'gross_amount', 'net_amount', 'updated_at', 'visit_id']
+
+Repeated CDC event keys : 2
+
+=================================================================
+CAREBRIDGE SOURCE INSPECTION SUMMARY
+=================================================================
+patients                        5,000 records
+appointments                   16,000 records
+visits                         12,000 records
+billing                        10,000 records
+payments                        9,500 records
+clinics                            20 records
+cdc_changes                        11 records
+=================================================================
+TOTAL DATASETS : 7
+TOTAL RECORDS  : 52,531
+=================================================================
+SOURCE INSPECTION COMPLETED
+Report saved: outputs/source_inspection.json

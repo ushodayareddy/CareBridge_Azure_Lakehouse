@@ -1,0 +1,71 @@
+[
+    {
+        "dataset": "patients",
+        "rows": 5000,
+        "columns": 7,
+        "missing_cells": 0,
+        "duplicate_keys": 0,
+        "missing_columns": [],
+        "additional_columns": []
+    },
+    {
+        "dataset": "appointments",
+        "rows": 16000,
+        "columns": 7,
+        "missing_cells": 0,
+        "duplicate_keys": 0,
+        "missing_columns": [],
+        "additional_columns": []
+    },
+    {
+        "dataset": "visits",
+        "rows": 12000,
+        "columns": 7,
+        "missing_cells": 0,
+        "duplicate_keys": 0,
+        "missing_columns": [],
+        "additional_columns": []
+    },
+    {
+        "dataset": "billing",
+        "rows": 10000,
+        "columns": 8,
+        "missing_cells": 0,
+        "duplicate_keys": 0,
+        "missing_columns": [],
+        "additional_columns": []
+    },
+    {
+        "dataset": "payments",
+        "rows": 9500,
+        "columns": 6,
+        "missing_cells": 0,
+        "duplicate_keys": 0,
+        "missing_columns": [],
+        "additional_columns": []
+    },
+    {
+        "dataset": "clinics",
+        "rows": 20,
+        "columns": 5,
+        "missing_cells": 0,
+        "duplicate_keys": 0,
+        "missing_columns": [],
+        "additional_columns": []
+    },
+    {
+        "dataset": "cdc_changes",
+        "rows": 11,
+        "entities": {
+            "patients": 8,
+            "clinics": 1,
+            "billing": 2
+        },
+        "operations": {
+            "UPDATE": 8,
+            "INSERT": 2,
+            "DELETE": 1
+        },
+        "repeated_event_keys": 2
+    }
+]
