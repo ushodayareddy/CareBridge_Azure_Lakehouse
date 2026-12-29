@@ -1,0 +1,101 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/knikhil/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/knikhil/.ivy2.5.2/jars
+io.delta#delta-spark_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-5b720ce1-b78b-44eb-a268-6f635805362f;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.13;4.0.0 in central
+	found io.delta#delta-storage;4.0.0 in central
+	found org.antlr#antlr4-runtime;4.13.1 in central
+:: resolution report :: resolve 90ms :: artifacts dl 2ms
+	:: modules in use:
+	io.delta#delta-spark_2.13;4.0.0 from central in [default]
+	io.delta#delta-storage;4.0.0 from central in [default]
+	org.antlr#antlr4-runtime;4.13.1 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-5b720ce1-b78b-44eb-a268-6f635805362f
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/3ms)
+26/12/29 12:32:46 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[Stage 0:>                                                          (0 + 2) / 2]                                                                                [Stage 4:>                                                          (0 + 2) / 2]                                                                                [Stage 7:=================================>                       (29 + 2) / 50]                                                                                ===========================================================================
+CAREBRIDGE BRONZE DELTA LAKE INGESTION
+===========================================================================
+Batch ID: CAREBRIDGE_BATCH_001
+
+DATASET       : PATIENTS
+Source count  : 5000
+Bronze count  : 5000
+Storage       : DELTA
+Load status   : CREATED
+Reconciliation: PASS
+
+DATASET       : APPOINTMENTS
+Source count  : 16000
+Bronze count  : 16000
+Storage       : DELTA
+Load status   : CREATED
+Reconciliation: PASS
+
+DATASET       : VISITS
+Source count  : 12000
+Bronze count  : 12000
+Storage       : DELTA
+Load status   : CREATED
+Reconciliation: PASS
+
+DATASET       : BILLING
+Source count  : 10000
+Bronze count  : 10000
+Storage       : DELTA
+Load status   : CREATED
+Reconciliation: PASS
+
+DATASET       : PAYMENTS
+Source count  : 9500
+Bronze count  : 9500
+Storage       : DELTA
+Load status   : CREATED
+Reconciliation: PASS
+
+DATASET       : CLINICS
+Source count  : 20
+Bronze count  : 20
+Storage       : DELTA
+Load status   : CREATED
+Reconciliation: PASS
+
+DATASET       : CDC_CHANGES
+Source count  : 11
+Bronze count  : 11
+Storage       : DELTA
+Load status   : CREATED
+Reconciliation: PASS
+
+===========================================================================
+BRONZE LAYER FINAL SUMMARY
+===========================================================================
+Dataset               Source    Bronze              Status     Check
+patients                5000      5000             CREATED      PASS
+appointments           16000     16000             CREATED      PASS
+visits                 12000     12000             CREATED      PASS
+billing                10000     10000             CREATED      PASS
+payments                9500      9500             CREATED      PASS
+clinics                   20        20             CREATED      PASS
+cdc_changes               11        11             CREATED      PASS
+===========================================================================
+Total datasets      : 7
+Total source records: 52531
+Total bronze records: 52531
+Difference          : 0
+Report saved        : outputs/bronze_validation.json
+BRONZE INGESTION SUCCESSFUL
+===========================================================================

@@ -1,0 +1,65 @@
+[
+    {
+        "dataset": "patients",
+        "source": 5000,
+        "bronze": 5000,
+        "status": "SKIPPED_REPLAY",
+        "checksum": "312d5fc47f0f8a42b76579b85589ac0d530d7415740b7f6dfc3b71a0ae0c5d4a",
+        "batch_id": "CAREBRIDGE_BATCH_001",
+        "reconciliation": "PASS"
+    },
+    {
+        "dataset": "appointments",
+        "source": 16000,
+        "bronze": 16000,
+        "status": "SKIPPED_REPLAY",
+        "checksum": "cfde687e5a88f3ca29d9e4995f5f6010764f9f9adef0c242b4d75ae8a80ca770",
+        "batch_id": "CAREBRIDGE_BATCH_001",
+        "reconciliation": "PASS"
+    },
+    {
+        "dataset": "visits",
+        "source": 12000,
+        "bronze": 12000,
+        "status": "SKIPPED_REPLAY",
+        "checksum": "ae29235bc07bc05fbc03f0c87fb87be7a2f0859e38dc19df9cf1f69c9c3d39e6",
+        "batch_id": "CAREBRIDGE_BATCH_001",
+        "reconciliation": "PASS"
+    },
+    {
+        "dataset": "billing",
+        "source": 10000,
+        "bronze": 10000,
+        "status": "SKIPPED_REPLAY",
+        "checksum": "7cce7ab425a8317a84aa35ed6fde1060525821c670e34a4a9c9cba8d35501f4f",
+        "batch_id": "CAREBRIDGE_BATCH_001",
+        "reconciliation": "PASS"
+    },
+    {
+        "dataset": "payments",
+        "source": 9500,
+        "bronze": 9500,
+        "status": "SKIPPED_REPLAY",
+        "checksum": "0c4e7081c83e61abcca36d06794e1fc188b4ae22f3091f0e8c45a75f7351722d",
+        "batch_id": "CAREBRIDGE_BATCH_001",
+        "reconciliation": "PASS"
+    },
+    {
+        "dataset": "clinics",
+        "source": 20,
+        "bronze": 20,
+        "status": "SKIPPED_REPLAY",
+        "checksum": "43180e1b90b58cb17c13e48e23e2027262228f5042a2cc1402a75a8b76349820",
+        "batch_id": "CAREBRIDGE_BATCH_001",
+        "reconciliation": "PASS"
+    },
+    {
+        "dataset": "cdc_changes",
+        "source": 11,
+        "bronze": 11,
+        "status": "SKIPPED_REPLAY",
+        "checksum": "6ff2e6a658fb1b349f75e32961d8bd5646ce1f41fb383c0ef60f37bedfc208de",
+        "batch_id": "CAREBRIDGE_BATCH_001",
+        "reconciliation": "PASS"
+    }
+]
