@@ -1,0 +1,3 @@
+clinic_id,clinic_name,city,region,active_flag
+C_TEST_01,Synthetic Clinic 01,Test City,Test Region,1
+C_TEST_02,Synthetic Clinic 02,Test City,Test Region,1

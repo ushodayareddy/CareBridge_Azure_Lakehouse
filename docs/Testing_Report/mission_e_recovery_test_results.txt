@@ -1,0 +1,7 @@
+test_late_billing_correction_and_repeated_delivery (test_mission_e_recovery.RecoveryTest.test_late_billing_correction_and_repeated_delivery) ... ok
+test_partial_publication_retry (test_mission_e_recovery.RecoveryTest.test_partial_publication_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.016s
+
+OK

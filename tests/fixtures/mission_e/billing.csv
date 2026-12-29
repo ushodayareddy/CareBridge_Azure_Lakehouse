@@ -1,0 +1,2 @@
+bill_id,visit_id,bill_date,gross_amount,discount_amount,net_amount,bill_status,updated_at
+B_TEST_01,V_TEST_01,2025-01-04,100.00,10.00,90.00,TEST_ISSUED,2025-01-04T10:30:00Z

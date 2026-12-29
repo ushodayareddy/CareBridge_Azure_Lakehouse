@@ -1,0 +1,113 @@
+{
+  "scope": "isolated synthetic tests",
+  "scenarios": [
+    {
+      "scenario": "baseline",
+      "exit_code": 0,
+      "gate": "PASS",
+      "batch_scorecard": {
+        "batch_id": "TEST_BATCH",
+        "dataset": "ALL",
+        "total_records": 9,
+        "accepted_records": 9,
+        "rejected_records": 0,
+        "duplicate_records": 0,
+        "late_records": 0,
+        "acceptance_pct": 100.0,
+        "rejection_pct": 0.0,
+        "reconciliation_status": "PASS",
+        "gate_status": "PASS"
+      },
+      "failed_reconciliations": [],
+      "critical_rules": []
+    },
+    {
+      "scenario": "financial_failure",
+      "exit_code": 2,
+      "gate": "BLOCKED",
+      "batch_scorecard": {
+        "batch_id": "TEST_BATCH",
+        "dataset": "ALL",
+        "total_records": 9,
+        "accepted_records": 7,
+        "rejected_records": 2,
+        "duplicate_records": 0,
+        "late_records": 0,
+        "acceptance_pct": 77.78,
+        "rejection_pct": 22.22,
+        "reconciliation_status": "FAIL",
+        "gate_status": "BLOCKED"
+      },
+      "failed_reconciliations": [
+        "billing",
+        "payments"
+      ],
+      "critical_rules": [
+        "missing_reference_bill_id",
+        "net_mismatch"
+      ]
+    },
+    {
+      "scenario": "corrected_rerun",
+      "exit_code": 0,
+      "gate": "PASS",
+      "batch_scorecard": {
+        "batch_id": "TEST_BATCH",
+        "dataset": "ALL",
+        "total_records": 9,
+        "accepted_records": 9,
+        "rejected_records": 0,
+        "duplicate_records": 0,
+        "late_records": 0,
+        "acceptance_pct": 100.0,
+        "rejection_pct": 0.0,
+        "reconciliation_status": "PASS",
+        "gate_status": "PASS"
+      },
+      "failed_reconciliations": [],
+      "critical_rules": []
+    },
+    {
+      "scenario": "partial_failure",
+      "exit_code": 2,
+      "gate": "BLOCKED",
+      "batch_scorecard": {
+        "batch_id": "TEST_BATCH",
+        "dataset": "ALL",
+        "total_records": 9,
+        "accepted_records": 9,
+        "rejected_records": 0,
+        "duplicate_records": 0,
+        "late_records": 0,
+        "acceptance_pct": 100.0,
+        "rejection_pct": 0.0,
+        "reconciliation_status": "FAIL",
+        "gate_status": "BLOCKED"
+      },
+      "failed_reconciliations": [
+        "payments"
+      ],
+      "critical_rules": []
+    },
+    {
+      "scenario": "recovered",
+      "exit_code": 0,
+      "gate": "PASS",
+      "batch_scorecard": {
+        "batch_id": "TEST_BATCH",
+        "dataset": "ALL",
+        "total_records": 9,
+        "accepted_records": 9,
+        "rejected_records": 0,
+        "duplicate_records": 0,
+        "late_records": 0,
+        "acceptance_pct": 100.0,
+        "rejection_pct": 0.0,
+        "reconciliation_status": "PASS",
+        "gate_status": "PASS"
+      },
+      "failed_reconciliations": [],
+      "critical_rules": []
+    }
+  ]
+}
