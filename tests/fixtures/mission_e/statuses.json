@@ -1,0 +1,6 @@
+{
+  "appointments": ["TEST_COMPLETE", "TEST_CANCELLED"],
+  "visits": ["TEST_COMPLETE"],
+  "billing": ["TEST_ISSUED"],
+  "payments": ["TEST_SUCCESS"]
+}

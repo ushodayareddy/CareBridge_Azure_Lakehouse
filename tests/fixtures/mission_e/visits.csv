@@ -1,0 +1,2 @@
+visit_id,appointment_id,patient_id,clinic_id,visit_datetime,visit_type,visit_status
+V_TEST_01,A_TEST_01,P_TEST_01,C_TEST_01,2025-01-04T09:00:00Z,TEST_TYPE,TEST_COMPLETE
