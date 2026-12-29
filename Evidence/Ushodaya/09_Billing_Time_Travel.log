@@ -1,0 +1,117 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/knikhil/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/knikhil/.ivy2.5.2/jars
+io.delta#delta-spark_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-e483a7b8-a8eb-44db-8b5f-bb13c8dcd6d1;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.13;4.0.0 in central
+	found io.delta#delta-storage;4.0.0 in central
+	found org.antlr#antlr4-runtime;4.13.1 in central
+:: resolution report :: resolve 93ms :: artifacts dl 3ms
+	:: modules in use:
+	io.delta#delta-spark_2.13;4.0.0 from central in [default]
+	io.delta#delta-storage;4.0.0 from central in [default]
+	org.antlr#antlr4-runtime;4.13.1 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-e483a7b8-a8eb-44db-8b5f-bb13c8dcd6d1
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/2ms)
+26/12/29 12:16:29 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[Stage 0:>                                                          (0 + 2) / 2]                                                                                [Stage 21:>                                                         (0 + 1) / 1]                                                                                [Stage 24:=================================>                      (30 + 2) / 50]                                                                                =================================================================
+CAREBRIDGE BILLING CORRECTION VALIDATION
+=================================================================
+
+STEP 1 - ORIGINAL BILLING
++-------+------------+---------------+----------+---------------+
+|bill_id|gross_amount|discount_amount|net_amount|source_sequence|
++-------+------------+---------------+----------+---------------+
+|B001   |5000.00     |0.00           |5000.00   |1              |
+|B002   |3000.00     |0.00           |3000.00   |1              |
+|B003   |2000.00     |0.00           |2000.00   |1              |
+|B004   |1000.00     |0.00           |1000.00   |1              |
++-------+------------+---------------+----------+---------------+
+
+Original revenue : 11000.00
+
+STEP 2 - LATE BILLING CORRECTION
++-------+------------+---------------+----------+---------------+
+|bill_id|gross_amount|discount_amount|net_amount|source_sequence|
++-------+------------+---------------+----------+---------------+
+|B001   |5000.00     |500.00         |4500.00   |2              |
+|B002   |3000.00     |0.00           |3000.00   |1              |
+|B003   |2000.00     |0.00           |2000.00   |1              |
+|B004   |1000.00     |0.00           |1000.00   |1              |
++-------+------------+---------------+----------+---------------+
+
+Corrected revenue : 10500.00
+Revenue reduction : 500.00
+
+STEP 3 - PAYMENT RECONCILIATION
++-------+----------+-----------+-------+----------------+
+|bill_id|net_amount|paid_amount|balance|payment_category|
++-------+----------+-----------+-------+----------------+
+|B001   |4500.00   |5000.00    |-500.00|OVERPAID        |
+|B002   |3000.00   |1500.00    |1500.00|PARTIALLY_PAID  |
+|B003   |2000.00   |2000.00    |0.00   |FULLY_PAID      |
+|B004   |1000.00   |0.00       |1000.00|UNPAID          |
++-------+----------+-----------+-------+----------------+
+
+
+STEP 4 - DUPLICATE CORRECTION REPLAY
+Before replay : 10500.00
+After replay  : 10500.00
+Bill count    : 4
+
+STEP 5 - DELTA TIME TRAVEL
++-------+------------+---------------+----------+---------------+
+|bill_id|gross_amount|discount_amount|net_amount|source_sequence|
++-------+------------+---------------+----------+---------------+
+|B001   |5000.00     |0.00           |5000.00   |1              |
+|B002   |3000.00     |0.00           |3000.00   |1              |
+|B003   |2000.00     |0.00           |2000.00   |1              |
+|B004   |1000.00     |0.00           |1000.00   |1              |
++-------+------------+---------------+----------+---------------+
+
+Version 0 revenue : 11000.00
+Current revenue   : 10500.00
+
+DELTA VERSION HISTORY
++-------+---------+-----------------------+
+|version|operation|timestamp              |
++-------+---------+-----------------------+
+|2      |MERGE    |2026-12-29 06:46:43.23 |
+|1      |MERGE    |2026-12-29 06:46:39.754|
+|0      |WRITE    |2026-12-29 06:46:35.812|
++-------+---------+-----------------------+
+
+
+=================================================================
+BILLING AND TIME TRAVEL VALIDATION RESULTS
+=================================================================
+Original revenue                               PASS
+Corrected revenue                              PASS
+Revenue reduction                              PASS
+Bill count preserved                           PASS
+No duplicate bill IDs                          PASS
+Overpayment detection                          PASS
+Excess payment amount                          PASS
+Partial payment detection                      PASS
+Full payment detection                         PASS
+Unpaid bill detection                          PASS
+Failed payment excluded                        PASS
+Duplicate replay prevention                    PASS
+Previous Delta version retrieval               PASS
+Original bill preserved in history             PASS
+Corrected bill retained                        PASS
+=================================================================
+ALL 15 BILLING CHECKS PASSED
+=================================================================
