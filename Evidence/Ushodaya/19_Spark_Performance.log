@@ -1,0 +1,102 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/knikhil/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/knikhil/.ivy2.5.2/jars
+io.delta#delta-spark_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-c50369c3-3580-44d2-97ff-fce56b7334aa;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.13;4.0.0 in central
+	found io.delta#delta-storage;4.0.0 in central
+	found org.antlr#antlr4-runtime;4.13.1 in central
+:: resolution report :: resolve 89ms :: artifacts dl 3ms
+	:: modules in use:
+	io.delta#delta-spark_2.13;4.0.0 from central in [default]
+	io.delta#delta-storage;4.0.0 from central in [default]
+	org.antlr#antlr4-runtime;4.13.1 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-c50369c3-3580-44d2-97ff-fce56b7334aa
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/2ms)
+26/12/29 13:13:25 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[Stage 1:=====>                                                    (5 + 2) / 50][Stage 1:===================>                                     (17 + 2) / 50][Stage 1:=================================>                       (29 + 2) / 50][Stage 1:=================================================>       (43 + 2) / 50]                                                                                ===========================================================================
+CAREBRIDGE SPARK PERFORMANCE OPTIMISATION
+===========================================================================
+
+SOURCE DATASET SUMMARY
+Appointments : 16000
+Clinics      : 20
+Spark master : local[2]
+Caching      : ENABLED
+
+NORMAL JOIN EXECUTION PLAN
++- *(5) SortMergeJoin [clinic_id#0], [clinic_id#777], Inner
+   :  +- Exchange hashpartitioning(clinic_id#0, 4), ENSURE_REQUIREMENTS, [plan_id=268]
+      +- Exchange hashpartitioning(clinic_id#777, 4), ENSURE_REQUIREMENTS, [plan_id=276]
+
+BROADCAST JOIN EXECUTION PLAN
++- *(2) BroadcastHashJoin [clinic_id#0], [clinic_id#777], Inner, BuildRight, false
+   +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=325]
+
+WARM-UP EXECUTION
+Warm-up completed
+
+PERFORMANCE BENCHMARK
+Run 1 | Normal: 0.1118s | Broadcast: 0.0582s
+Run 2 | Normal: 0.0735s | Broadcast: 0.0513s
+Run 3 | Normal: 0.0627s | Broadcast: 0.0606s
+Run 4 | Normal: 0.0537s | Broadcast: 0.0569s
+Run 5 | Normal: 0.0598s | Broadcast: 0.0440s
+Run 6 | Normal: 0.0769s | Broadcast: 0.0434s
+
+===========================================================================
+PERFORMANCE COMPARISON SUMMARY
+===========================================================================
+Normal join median    : 0.0681 seconds
+Broadcast join median : 0.0541 seconds
+Runtime reduction     : 20.56 %
+Normal joined records : 16000
+Broadcast records     : 16000
+
+CLINIC-WISE APPOINTMENTS
++---------+------------------------------+-----+
+|clinic_id|clinic_name                   |count|
++---------+------------------------------+-----+
+|C007     |CareBridge Synthetic Clinic 07|869  |
+|C012     |CareBridge Synthetic Clinic 12|847  |
+|C008     |CareBridge Synthetic Clinic 08|834  |
+|C010     |CareBridge Synthetic Clinic 10|830  |
+|C004     |CareBridge Synthetic Clinic 04|814  |
+|C016     |CareBridge Synthetic Clinic 16|813  |
+|C011     |CareBridge Synthetic Clinic 11|813  |
+|C019     |CareBridge Synthetic Clinic 19|811  |
+|C014     |CareBridge Synthetic Clinic 14|807  |
+|C006     |CareBridge Synthetic Clinic 06|806  |
++---------+------------------------------+-----+
+only showing top 10 rows
+
+===========================================================================
+SPARK OPTIMISATION VALIDATION RESULTS
+===========================================================================
+Appointment source count                          PASS
+Clinic source count                               PASS
+Normal join count preserved                       PASS
+Broadcast join count preserved                    PASS
+Normal join uses SortMergeJoin                    PASS
+BroadcastHashJoin detected                        PASS
+Broadcast exchange detected                       PASS
+Identical aggregated results                      PASS
+Identical joined record contents                  PASS
+No unmatched clinic references                    PASS
+Caching enabled                                   PASS
+All benchmark runs completed                      PASS
+===========================================================================
+ALL 12 OPTIMISATION CHECKS PASSED
+===========================================================================

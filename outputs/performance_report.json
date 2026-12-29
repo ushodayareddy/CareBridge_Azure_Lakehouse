@@ -1,0 +1,37 @@
+{
+    "appointments": 16000,
+    "clinics": 20,
+    "normal_join_seconds": [
+        0.11179641700073262,
+        0.07353162499930477,
+        0.06267125000158558,
+        0.05369124999924679,
+        0.05983366600048612,
+        0.07689666600344935
+    ],
+    "broadcast_join_seconds": [
+        0.05819804200291401,
+        0.05129016700084321,
+        0.06055450000349083,
+        0.05691333399954601,
+        0.04396770799939986,
+        0.0433975410014682
+    ],
+    "normal_median": 0.06810143750044517,
+    "broadcast_median": 0.05410175050019461,
+    "runtime_reduction_percentage": 20.557109385773312,
+    "checks": {
+        "Appointment source count": true,
+        "Clinic source count": true,
+        "Normal join count preserved": true,
+        "Broadcast join count preserved": true,
+        "Normal join uses SortMergeJoin": true,
+        "BroadcastHashJoin detected": true,
+        "Broadcast exchange detected": true,
+        "Identical aggregated results": true,
+        "Identical joined record contents": true,
+        "No unmatched clinic references": true,
+        "Caching enabled": true,
+        "All benchmark runs completed": true
+    }
+}
