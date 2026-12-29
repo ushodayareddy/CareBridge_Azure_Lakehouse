@@ -1,0 +1,12 @@
+test_all_pages_render (test_streamlit_gold.GoldDashboardTests.test_all_pages_render) ... 2026-12-29 16:22:51.097 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_currency_and_precision (test_streamlit_gold.GoldDashboardTests.test_currency_and_precision) ... ok
+test_filters_and_privacy (test_streamlit_gold.GoldDashboardTests.test_filters_and_privacy) ... ok
+test_financial_totals_match_validation (test_streamlit_gold.GoldDashboardTests.test_financial_totals_match_validation) ... ok
+test_record_counts_and_categories (test_streamlit_gold.GoldDashboardTests.test_record_counts_and_categories) ... ok
+test_validation_report (test_streamlit_gold.GoldDashboardTests.test_validation_report) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.154s
+
+OK
