@@ -1,0 +1,33 @@
+{
+    "batch": "CAREBRIDGE_BATCH_001",
+    "unique_cdc_events": 9,
+    "active_patients": 5001,
+    "deleted_patients": 1,
+    "history_rows": 5006,
+    "original_revenue": "71123532.00",
+    "corrected_revenue": "71123382.00",
+    "successful_payments": "63029526.73",
+    "net_balance": "8093855.27",
+    "checks": {
+        "Unique CDC events": true,
+        "Total patient keys": true,
+        "Active patient count": true,
+        "Soft deleted patient count": true,
+        "Latest patient city": true,
+        "Deleted patient verified": true,
+        "New patient inserted": true,
+        "Late historical city retained": true,
+        "P00001 historical versions": true,
+        "SCD current record uniqueness": true,
+        "SCD current count": true,
+        "SCD city reconciliation": true,
+        "Clinic count": true,
+        "Clinic update applied": true,
+        "Billing count preserved": true,
+        "Corrected net revenue": true,
+        "Revenue reduction": true,
+        "Successful collections": true,
+        "Corrected bill overpayment": true,
+        "Corrected net balance": true
+    }
+}

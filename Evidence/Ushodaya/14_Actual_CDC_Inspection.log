@@ -1,0 +1,194 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/knikhil/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/knikhil/.ivy2.5.2/jars
+io.delta#delta-spark_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-8e9ad02c-d906-40af-ab76-3f42dc5fc13d;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.13;4.0.0 in central
+	found io.delta#delta-storage;4.0.0 in central
+	found org.antlr#antlr4-runtime;4.13.1 in central
+:: resolution report :: resolve 90ms :: artifacts dl 2ms
+	:: modules in use:
+	io.delta#delta-spark_2.13;4.0.0 from central in [default]
+	io.delta#delta-storage;4.0.0 from central in [default]
+	org.antlr#antlr4-runtime;4.13.1 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-8e9ad02c-d906-40af-ab76-3f42dc5fc13d
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/3ms)
+26/12/29 12:56:22 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[Stage 2:=========================>                               (22 + 2) / 50][Stage 2:===========================================>             (38 + 2) / 50]                                                                                ================================================================================
+CAREBRIDGE ACTUAL CDC EVENT INSPECTION
+================================================================================
+Total CDC events: 11
+
+-----------------------------------------------------------------
+Source row     : 1
+Entity         : patients
+Business key   : P00001
+Operation      : UPDATE
+Sequence       : 1001
+Event timestamp: 2026-12-28T12:01:00Z
+Out of order   : False
+Original city  : Bengaluru
+Incoming city  : Mumbai
+Original update: 2026-11-30 16:44:00
+
+-----------------------------------------------------------------
+Source row     : 2
+Entity         : patients
+Business key   : P00001
+Operation      : UPDATE
+Sequence       : 1001
+Event timestamp: 2026-12-28T12:01:00Z
+Out of order   : False
+Original city  : Bengaluru
+Incoming city  : Mumbai
+Original update: 2026-11-30 16:44:00
+
+-----------------------------------------------------------------
+Source row     : 3
+Entity         : patients
+Business key   : P00001
+Operation      : UPDATE
+Sequence       : 1000
+Event timestamp: 2026-12-28T12:00:00Z
+Out of order   : True
+Original city  : Bengaluru
+Incoming city  : Chennai
+Original update: 2026-11-30 16:44:00
+
+-----------------------------------------------------------------
+Source row     : 4
+Entity         : patients
+Business key   : P00001
+Operation      : UPDATE
+Sequence       : 1002
+Event timestamp: 2026-12-28T12:02:00Z
+Out of order   : False
+Original city  : Bengaluru
+Incoming city  : Pune
+Original update: 2026-11-30 16:44:00
+
+-----------------------------------------------------------------
+Source row     : 5
+Entity         : patients
+Business key   : P05001
+Operation      : INSERT
+Sequence       : 1003
+Event timestamp: 2026-12-28T12:03:00Z
+Out of order   : False
+Original city  : NEW
+Incoming city  : Hyderabad
+Original update: None
+
+-----------------------------------------------------------------
+Source row     : 6
+Entity         : patients
+Business key   : P05001
+Operation      : UPDATE
+Sequence       : 1004
+Event timestamp: 2026-12-28T12:04:00Z
+Out of order   : False
+Original city  : NEW
+Incoming city  : Delhi
+Original update: None
+
+-----------------------------------------------------------------
+Source row     : 7
+Entity         : patients
+Business key   : P05001
+Operation      : DELETE
+Sequence       : 1005
+Event timestamp: 2026-12-28T12:05:00Z
+Out of order   : False
+Original city  : NEW
+Incoming city  : None
+Original update: None
+
+-----------------------------------------------------------------
+Source row     : 8
+Entity         : patients
+Business key   : P05002
+Operation      : INSERT
+Sequence       : 1006
+Event timestamp: 2026-12-28T12:06:00Z
+Out of order   : False
+Original city  : NEW
+Incoming city  : Hyderabad
+Original update: None
+
+-----------------------------------------------------------------
+Source row     : 9
+Entity         : clinics
+Business key   : C001
+Operation      : UPDATE
+Sequence       : 1007
+Event timestamp: 2026-12-28T12:07:00Z
+Out of order   : False
+Original clinic: {'city': 'Hyderabad', 'region': 'South', 'active_flag': True}
+Incoming city  : Hyderabad
+Incoming region: South
+Incoming active: 1
+
+-----------------------------------------------------------------
+Source row     : 10
+Entity         : billing
+Business key   : B000001
+Operation      : UPDATE
+Sequence       : 1008
+Event timestamp: 2026-12-28T12:08:00Z
+Out of order   : False
+Original net   : 2849.40
+Incoming net   : 2699.40
+Revenue change : -150.00
+Successful paid: 2849.40
+Updated balance: -150.00
+Incoming gross : 3166.00
+New discount   : 466.60
+
+-----------------------------------------------------------------
+Source row     : 11
+Entity         : billing
+Business key   : B000001
+Operation      : UPDATE
+Sequence       : 1008
+Event timestamp: 2026-12-28T12:08:00Z
+Out of order   : False
+Original net   : 2849.40
+Incoming net   : 2699.40
+Revenue change : -150.00
+Successful paid: 2849.40
+Updated balance: -150.00
+Incoming gross : 3166.00
+New discount   : 466.60
+
+================================================================================
+CDC DUPLICATE AND CONFLICT ANALYSIS
+================================================================================
+IDENTICAL REPLAY: ('patients', 'P00001', 1001)
+IDENTICAL REPLAY: ('billing', 'B000001', 1008)
+
+Total delivered events : 11
+Distinct event keys    : 9
+Identical extra events : 2
+Conflicting event keys : 0
+
+================================================================================
+BASELINE FINANCIAL SUMMARY
+================================================================================
+Original net revenue  : 71123532.00
+Successful collections: 63029526.73
+Net balance           : 8094005.27
+================================================================================
+CDC INSPECTION COMPLETED
+================================================================================
