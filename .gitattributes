@@ -1,0 +1,3 @@
+# Keep synthetic source bytes identical across Windows/Linux checkout.
+data/landing/*.csv -text
+data/landing/*.json -text

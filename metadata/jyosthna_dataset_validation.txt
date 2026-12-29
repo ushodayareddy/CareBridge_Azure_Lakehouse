@@ -1,0 +1,10 @@
+PASS patients.csv: 5,000 records, SHA-256 verified
+PASS appointments.csv: 16,000 records, SHA-256 verified
+PASS visits.csv: 12,000 records, SHA-256 verified
+PASS billing.csv: 10,000 records, SHA-256 verified
+PASS payments.csv: 9,500 records, SHA-256 verified
+PASS clinics.csv: 20 records, SHA-256 verified
+PASS cdc_changes.json: 11 records, SHA-256 verified
+PASS all baseline primary keys, foreign keys, synthetic identifiers and billing arithmetic
+PASS finance control totals: {'gross_amount': '76922959.00', 'discount_amount': '5799427.00', 'net_amount': '71123532.00'}
+PASS all dataset integrity checks
