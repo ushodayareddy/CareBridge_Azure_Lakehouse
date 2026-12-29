@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /Users/knikhil/Desktop/CareBridge_Azure_Lakehouse/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/knikhil/Desktop/CareBridge_Azure_Lakehouse
+plugins: Faker-40.83.0
+collecting ... collected 5 items
+
+tests/test_schema_validation.py::test_valid_schema PASSED                [ 20%]
+tests/test_schema_validation.py::test_missing_column PASSED              [ 40%]
+tests/test_schema_validation.py::test_additional_column PASSED           [ 60%]
+tests/test_schema_validation.py::test_renamed_column PASSED              [ 80%]
+tests/test_schema_validation.py::test_all_registered_schemas PASSED      [100%]
+
+============================== 5 passed in 0.18s ===============================
