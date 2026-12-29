@@ -1,0 +1,166 @@
+{
+  "batch": "CAREBRIDGE_BATCH_001",
+  "scope": "post-CDC Silver export, independent local validation",
+  "datasets": [
+    {
+      "dataset": "clinics",
+      "records": 20,
+      "issues": {},
+      "status": "PASS"
+    },
+    {
+      "dataset": "patients",
+      "records": 5001,
+      "issues": {},
+      "status": "PASS"
+    },
+    {
+      "dataset": "appointments",
+      "records": 16000,
+      "issues": {},
+      "status": "PASS"
+    },
+    {
+      "dataset": "visits",
+      "records": 12000,
+      "issues": {},
+      "status": "PASS"
+    },
+    {
+      "dataset": "billing",
+      "records": 10000,
+      "issues": {},
+      "status": "PASS"
+    },
+    {
+      "dataset": "payments",
+      "records": 9500,
+      "issues": {},
+      "status": "PASS"
+    },
+    {
+      "dataset": "patient_history",
+      "records": 5006,
+      "issues": {},
+      "status": "PASS"
+    },
+    {
+      "dataset": "billing_reconciliation",
+      "records": 10000,
+      "issues": {},
+      "status": "PASS"
+    }
+  ],
+  "figures": {
+    "corrected_revenue": "71123382.00",
+    "successful_payments": "63029526.73",
+    "net_balance": "8093855.27",
+    "history_rows": 5006,
+    "active_patients": 5001,
+    "payment_categories": {
+      "FULLY_PAID": 8499,
+      "PARTIALLY_PAID": 300,
+      "OVERPAID": 201,
+      "UNPAID": 1000
+    }
+  },
+  "balance_by_category": {
+    "FULLY_PAID": "0.00",
+    "PARTIALLY_PAID": "1108640.32",
+    "OVERPAID": "-20150.00",
+    "UNPAID": "7005364.95"
+  },
+  "comparisons": [
+    {
+      "figure": "clinics.records",
+      "actual": 20,
+      "reported": 20,
+      "match": true
+    },
+    {
+      "figure": "patients.records",
+      "actual": 5001,
+      "reported": 5001,
+      "match": true
+    },
+    {
+      "figure": "appointments.records",
+      "actual": 16000,
+      "reported": 16000,
+      "match": true
+    },
+    {
+      "figure": "visits.records",
+      "actual": 12000,
+      "reported": 12000,
+      "match": true
+    },
+    {
+      "figure": "billing.records",
+      "actual": 10000,
+      "reported": 10000,
+      "match": true
+    },
+    {
+      "figure": "payments.records",
+      "actual": 9500,
+      "reported": 9500,
+      "match": true
+    },
+    {
+      "figure": "patient_history.records",
+      "actual": 5006,
+      "reported": 5006,
+      "match": true
+    },
+    {
+      "figure": "billing_reconciliation.records",
+      "actual": 10000,
+      "reported": 10000,
+      "match": true
+    },
+    {
+      "figure": "corrected_revenue",
+      "actual": "71123382.00",
+      "reported": "71123382.00",
+      "match": true
+    },
+    {
+      "figure": "net_balance",
+      "actual": "8093855.27",
+      "reported": "8093855.27",
+      "match": true
+    },
+    {
+      "figure": "cdc.corrected_revenue",
+      "actual": "71123382.00",
+      "reported": "71123382.00",
+      "match": true
+    },
+    {
+      "figure": "cdc.successful_payments",
+      "actual": "63029526.73",
+      "reported": "63029526.73",
+      "match": true
+    },
+    {
+      "figure": "cdc.net_balance",
+      "actual": "8093855.27",
+      "reported": "8093855.27",
+      "match": true
+    },
+    {
+      "figure": "cdc.history_rows",
+      "actual": 5006,
+      "reported": 5006,
+      "match": true
+    },
+    {
+      "figure": "cdc.active_patients",
+      "actual": 5001,
+      "reported": 5001,
+      "match": true
+    }
+  ],
+  "status": "PASS"
+}
